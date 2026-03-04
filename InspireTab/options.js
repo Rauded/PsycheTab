@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     rotationFreq.value = localStorage.getItem('rotationFreq') || 'tab';
     rotationFreq.addEventListener('change', (e) => {
         localStorage.setItem('rotationFreq', e.target.value);
-        showStatus("Rotation frequency updated.", "#70c4a0");
+        showStatus("Rotation frequency updated.", "#44ffaa");
         setTimeout(() => showStatus(""), 2000);
     });
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderState();
     } catch (e) {
         console.error("Error loading data", e);
-        showStatus("Error loading saved data.", "#d05060");
+        showStatus("Error loading saved data.", "#ff4466");
     }
 
     // Drag & Drop
@@ -96,9 +96,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     async function handleFiles(files) {
         if (!files || files.length === 0) return;
         const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
-        if (validFiles.length === 0) return showStatus("Please drop valid image files.", "#d05060");
+        if (validFiles.length === 0) return showStatus("Please drop valid image files.", "#ff4466");
 
-        showStatus("Processing...", "#e2e0ec");
+        showStatus("Processing...", "#e8e4f0");
         try {
             const results = await Promise.all(validFiles.map(file => new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -111,11 +111,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (!imageLibrary.includes(img)) imageLibrary.push(img);
             });
             await localforage.setItem('imageLibrary', imageLibrary);
-            showStatus("Images uploaded.", "#70c4a0");
+            showStatus("Images uploaded.", "#44ffaa");
             setTimeout(() => showStatus(""), 3000);
             renderLibrary();
         } catch (e) {
-            showStatus("Upload error", "#d05060");
+            showStatus("Upload error", "#ff4466");
         }
     }
 
@@ -392,7 +392,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     autoBtn.addEventListener('click', async () => {
         if (canvasElements.length === 0) return;
 
-        showStatus("Calculating seamless layout...", "#e2e0ec");
+        showStatus("Calculating seamless layout...", "#e8e4f0");
 
         // 1. Get natural dimensions for all current canvas elements
         const imagesData = await Promise.all(canvasElements.map(el => {
@@ -473,14 +473,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderCanvas();
         setTimeout(() => canvas.style.transition = '', 300);
 
-        showStatus("Layout optimized!", "#70c4a0");
+        showStatus("Layout optimized!", "#44ffaa");
         setTimeout(() => showStatus(""), 2000);
     });
 
     saveBtn.addEventListener('click', async () => {
         if (canvasElements.length === 0) return;
 
-        showStatus("Saving...", "#70c4a0");
+        showStatus("Saving...", "#44ffaa");
         saveBtn.disabled = true;
 
         // Deep clone current layout
@@ -493,14 +493,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         try {
             await localforage.setItem('collages', collages);
-            showStatus("Layout saved! Open new tab to view.", "#70c4a0");
+            showStatus("Layout saved! Open new tab to view.", "#44ffaa");
             renderCollages();
             setTimeout(() => { showStatus(""); saveBtn.disabled = false; }, 3000);
 
             // Optionally clear canvas? We'll leave it in case they want to adjust and save variants.
         } catch (e) {
             console.error(e);
-            showStatus("Error saving canvas.", "#d05060");
+            showStatus("Error saving canvas.", "#ff4466");
             saveBtn.disabled = false;
         }
     });
@@ -509,7 +509,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (canvasElements.length > 0 && confirm("Clear the canvas? Unsaved changes will be lost.")) {
             canvasElements = [];
             renderCanvas();
-            showStatus("Canvas cleared.", "#e2e0ec");
+            showStatus("Canvas cleared.", "#e8e4f0");
             setTimeout(() => showStatus(""), 2000);
         }
     });
