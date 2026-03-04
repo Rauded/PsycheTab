@@ -1,0 +1,12 @@
+# Large media files
+*.mov
+*.mp4
+*.avi
+*.mkv
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules
+node_modules/
