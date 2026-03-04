@@ -587,21 +587,31 @@
             margin: 0;
         }
 
-        .page-footer a.kofi-link {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 8px 18px;
+        .kofi-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 10px 20px;
             background: #f45d22;
             color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            border-radius: var(--radius);
-            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 32px;
+            border: none;
+            cursor: pointer;
             transition: opacity var(--transition);
         }
 
-        .page-footer a.kofi-link:hover {
+        .kofi-btn:hover {
             opacity: 0.85;
+            background: #f45d22;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .kofi-btn img {
+            height: 20px;
         }
 
         /* ---- Responsive ---- */
@@ -721,7 +731,7 @@
 
         <footer class="page-footer">
             <p>Made with ❤️</p>
-            <a class="kofi-link" href="https://ko-fi.com/rauded" target="_blank">☕ Support Me on Ko-fi</a>
+            <button class="kofi-btn" id="donateBtn"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="">Support me</button>
         </footer>
     </div>
 

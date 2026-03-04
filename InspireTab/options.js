@@ -613,6 +613,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
+    // Ko-fi donate button
+    document.getElementById("donateBtn").addEventListener("click", () => {
+        chrome.tabs.create({ url: "https://ko-fi.com/rauded" });
+    });
+
     function showStatus(t, c) {
         statusText.textContent = t;
         statusText.style.color = c;
