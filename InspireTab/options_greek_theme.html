@@ -35,6 +35,8 @@
             --rust-border: rgba(139, 58, 58, 0.25);
             --gold: #8a7440;
             --gold-soft: rgba(138, 116, 64, 0.1);
+            --resize-accent: #00b7ff;
+            --resize-accent-glow: rgba(0, 183, 255, 0.4);
             --radius-sm: 4px;
             --radius-md: 6px;
             --radius-lg: 8px;
@@ -503,34 +505,35 @@
             position: absolute;
             bottom: 0;
             right: 0;
-            width: 20px;
-            height: 20px;
-            background: var(--terracotta);
+            width: 24px;
+            height: 24px;
+            background: var(--resize-accent);
             cursor: se-resize;
             clip-path: polygon(100% 0, 100% 100%, 0 100%);
             opacity: 0;
             transition: opacity var(--transition);
+            box-shadow: 0 0 10px var(--resize-accent-glow);
         }
 
         .canvas-element:hover .resize-handle {
-            opacity: 0.7;
+            opacity: 0.95;
         }
 
         .rotate-handle {
             position: absolute;
-            top: -12px;
+            top: -14px;
             left: 50%;
             transform: translateX(-50%);
-            width: 24px;
-            height: 24px;
+            width: 28px;
+            height: 28px;
             background: var(--parchment-light);
             color: var(--terracotta);
             border: 1px solid var(--parchment-deep);
             border-radius: 50%;
             text-align: center;
-            line-height: 22px;
+            line-height: 26px;
             cursor: grab;
-            font-size: 14px;
+            font-size: 16px;
             opacity: 0;
             transition: opacity var(--transition);
             user-select: none;
@@ -575,15 +578,15 @@
             position: absolute;
             top: 5px;
             right: 5px;
-            width: 22px;
-            height: 22px;
+            width: 28px;
+            height: 28px;
             background: rgba(244, 236, 224, 0.92);
             color: var(--rust);
             border-radius: 50%;
             text-align: center;
-            line-height: 20px;
+            line-height: 26px;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 20px;
             opacity: 0;
             transition: opacity var(--transition);
             border: 1px solid var(--rust-border);
