@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "InspireTab Collage",
+  "name": "PsycheTab",
   "version": "1.0",
   "description": "An aesthetic, rotating collage on every new tab.",
   "chrome_url_overrides": {
