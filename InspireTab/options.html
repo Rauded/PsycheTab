@@ -6,7 +6,7 @@
     <title>PsycheTab Settings</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <style>
         *,
         *::before,
@@ -15,46 +15,46 @@
         }
 
         :root {
-            --bg-void: #020203;
-            --bg-card: #0a090e;
-            --bg-elevated: #100f16;
-            --bg-recessed: #010102;
-            --border-subtle: rgba(150, 100, 255, 0.05);
-            --border-glow: rgba(150, 100, 255, 0.12);
-            --border-active: rgba(170, 120, 255, 0.3);
-            --text-primary: #e8e4f0;
-            --text-secondary: rgba(232, 228, 240, 0.5);
-            --text-tertiary: rgba(232, 228, 240, 0.22);
-            --purple: #b07aff;
-            --purple-bright: #c89cff;
-            --purple-glow: rgba(176, 122, 255, 0.12);
-            --purple-soft: rgba(176, 122, 255, 0.05);
-            --purple-neon: rgba(176, 122, 255, 0.35);
-            --danger: #ff4466;
-            --danger-soft: rgba(255, 68, 102, 0.07);
-            --danger-border: rgba(255, 68, 102, 0.15);
-            --success: #44ffaa;
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 14px;
-            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.6), 0 1px 6px rgba(0, 0, 0, 0.5);
-            --shadow-glow: 0 0 30px rgba(176, 122, 255, 0.06), 0 4px 24px rgba(0, 0, 0, 0.6);
-            --shadow-elevated: 0 12px 48px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.6);
-            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --parchment: #f4ece0;
+            --parchment-light: #faf6ef;
+            --parchment-dark: #e8dcc8;
+            --parchment-deep: #d8ccb4;
+            --ink: #2c1e0e;
+            --ink-light: #4a3828;
+            --ink-faded: rgba(44, 30, 14, 0.5);
+            --ink-ghost: rgba(44, 30, 14, 0.25);
+            --ink-whisper: rgba(44, 30, 14, 0.1);
+            --terracotta: #9c5e3c;
+            --terracotta-light: #b87a54;
+            --terracotta-soft: rgba(156, 94, 60, 0.12);
+            --olive: #6b7c4e;
+            --olive-soft: rgba(107, 124, 78, 0.15);
+            --rust: #8b3a3a;
+            --rust-soft: rgba(139, 58, 58, 0.1);
+            --rust-border: rgba(139, 58, 58, 0.25);
+            --gold: #8a7440;
+            --gold-soft: rgba(138, 116, 64, 0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --shadow-card: 0 2px 12px rgba(44, 30, 14, 0.08), 0 1px 4px rgba(44, 30, 14, 0.06);
+            --shadow-elevated: 0 8px 32px rgba(44, 30, 14, 0.1), 0 2px 8px rgba(44, 30, 14, 0.08);
+            --transition: 0.2s ease;
         }
 
         body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-void);
-            color: var(--text-primary);
+            font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            background-color: var(--parchment);
+            color: var(--ink);
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            -webkit-font-smoothing: auto;
+            font-size: 17px;
+            line-height: 1.6;
         }
 
-        /* Noise grain */
+        /* Parchment texture */
         body::before {
             content: '';
             position: fixed;
@@ -62,78 +62,84 @@
             left: 0;
             width: 100%;
             height: 100%;
-            opacity: 0.035;
+            opacity: 0.04;
             pointer-events: none;
             z-index: 9999;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
             background-repeat: repeat;
             background-size: 256px 256px;
-        }
-
-        /* Purple ambient glow from top */
-        body::after {
-            content: '';
-            position: fixed;
-            top: -350px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 1100px;
-            height: 700px;
-            background:
-                radial-gradient(ellipse at 50% 50%, rgba(140, 80, 255, 0.07) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 60%, rgba(100, 50, 200, 0.04) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: 0;
         }
 
         .page-wrapper {
             position: relative;
             z-index: 1;
-            max-width: 960px;
+            max-width: 880px;
             margin: 0 auto;
-            padding: 48px 32px 80px;
+            padding: 56px 40px 80px;
         }
 
         /* ---- Header ---- */
         .page-header {
-            margin-bottom: 52px;
-            padding-bottom: 40px;
-            border-bottom: 1px solid var(--border-subtle);
-            position: relative;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--ink-whisper);
+            text-align: center;
         }
 
         .page-header h1 {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-weight: 400;
-            font-size: 48px;
-            letter-spacing: -1px;
-            margin: 0 0 10px;
-            color: var(--text-primary);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 300;
+            font-size: 52px;
+            letter-spacing: 6px;
+            margin: 0 0 8px;
+            color: var(--ink);
+            text-transform: uppercase;
+            font-style: normal;
+        }
+
+        .page-header h1 .psi {
             font-style: italic;
-            position: relative;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--terracotta);
         }
 
-        .page-header h1 .psyche {
-            color: var(--purple-bright);
-            text-shadow: 0 0 40px rgba(176, 122, 255, 0.3), 0 0 80px rgba(176, 122, 255, 0.1);
-        }
-
-        .page-header h1 .tab {
-            color: var(--text-primary);
+        .page-header .tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 16px;
+            color: var(--ink-faded);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 0 16px;
         }
 
         .page-header .subtitle {
-            color: var(--text-secondary);
+            color: var(--ink-faded);
             margin: 0;
             font-size: 17px;
-            line-height: 1.6;
-            font-weight: 300;
-            max-width: 480px;
+            line-height: 1.7;
+            font-weight: 400;
+            max-width: 500px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Greek key border */
+        .greek-border {
+            height: 12px;
+            width: 100%;
+            margin: 0 auto 48px;
+            opacity: 0.15;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='12' viewBox='0 0 40 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v2H4v4h32v2H4v4h36v-2H8V6h32V4H8V2h32V0' fill='%232c1e0e'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 40px 12px;
         }
 
         /* ---- Section ---- */
         .section {
-            margin-bottom: 40px;
+            margin-bottom: 44px;
         }
 
         .section-header {
@@ -148,32 +154,26 @@
         .section-label {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
-        .section-number {
-            font-family: 'DM Sans', sans-serif;
-            font-weight: 600;
-            font-size: 12px;
-            color: var(--purple);
-            width: 26px;
-            height: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--border-glow);
-            border-radius: 6px;
-            flex-shrink: 0;
-            background: var(--purple-soft);
+        .section-numeral {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+            font-size: 15px;
+            color: var(--terracotta);
+            letter-spacing: 1px;
+            min-width: 24px;
         }
 
         .section-title {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
             font-weight: 400;
-            font-size: 24px;
-            letter-spacing: -0.3px;
-            color: var(--text-primary);
+            font-size: 26px;
+            letter-spacing: 2px;
+            color: var(--ink);
             margin: 0;
+            text-transform: uppercase;
         }
 
         .section-actions {
@@ -183,39 +183,44 @@
         }
 
         .section-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent 5%, rgba(150, 100, 255, 0.08) 50%, transparent 95%);
+            display: flex;
+            align-items: center;
+            gap: 16px;
             margin: 44px 0;
         }
 
-        /* ---- Card ---- */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            box-shadow: var(--shadow-card);
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--ink-whisper);
+        }
+
+        .section-divider .ornament {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--ink-ghost);
+            font-size: 18px;
+            line-height: 1;
         }
 
         /* ---- Upload Area ---- */
         .upload-area {
-            border: 1.5px dashed var(--border-glow);
+            border: 1.5px dashed var(--parchment-deep);
             border-radius: var(--radius-md);
-            padding: 36px 24px;
+            padding: 40px 24px;
             text-align: center;
             transition: all var(--transition);
             cursor: pointer;
             position: relative;
             margin-bottom: 24px;
-            background: var(--purple-soft);
+            background: var(--parchment-light);
         }
 
         .upload-area:hover,
         .upload-area.dragover {
-            border-color: var(--purple);
-            background: var(--purple-glow);
-            transform: translateY(-1px);
-            box-shadow: 0 0 30px rgba(176, 122, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-color: var(--terracotta-light);
+            background: var(--terracotta-soft);
         }
 
         .upload-area input[type="file"] {
@@ -230,45 +235,48 @@
 
         .upload-icon {
             display: block;
-            font-size: 26px;
-            margin-bottom: 10px;
-            opacity: 0.5;
-            color: var(--purple);
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--terracotta);
+            opacity: 0.6;
         }
 
         .upload-title {
             display: block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
             font-weight: 500;
-            font-size: 17px;
+            font-size: 18px;
             margin-bottom: 4px;
-            color: var(--text-primary);
+            color: var(--ink);
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .upload-hint {
-            color: var(--text-tertiary);
-            font-size: 14px;
-            font-weight: 300;
+            color: var(--ink-ghost);
+            font-size: 15px;
+            font-style: italic;
         }
 
         /* ---- Buttons ---- */
         button {
-            font-family: 'DM Sans', sans-serif;
-            background-color: var(--purple);
-            color: #000;
+            font-family: 'EB Garamond', Georgia, serif;
+            background-color: var(--ink);
+            color: var(--parchment);
             border: none;
-            padding: 10px 20px;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 10px 22px;
+            font-size: 15px;
+            font-weight: 500;
             border-radius: var(--radius-sm);
             cursor: pointer;
             transition: all var(--transition);
-            letter-spacing: 0.01em;
+            letter-spacing: 0.5px;
         }
 
         button:hover {
-            background-color: var(--purple-bright);
+            background-color: var(--ink-light);
             transform: translateY(-1px);
-            box-shadow: 0 0 20px rgba(176, 122, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(44, 30, 14, 0.12);
         }
 
         button:active {
@@ -277,39 +285,38 @@
         }
 
         button:disabled {
-            background-color: var(--bg-elevated);
-            color: var(--text-tertiary);
+            background-color: var(--parchment-dark);
+            color: var(--ink-ghost);
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
-            border: 1px solid var(--border-subtle);
         }
 
         .btn-secondary {
             background-color: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border-glow);
+            color: var(--ink);
+            border: 1px solid var(--parchment-deep);
         }
 
         .btn-secondary:hover {
-            background-color: var(--purple-soft);
-            border-color: var(--purple);
-            box-shadow: 0 0 16px rgba(176, 122, 255, 0.06);
+            background-color: var(--parchment-dark);
+            border-color: var(--ink-ghost);
+            box-shadow: none;
         }
 
         .danger-btn {
-            background-color: var(--danger-soft);
-            color: var(--danger);
-            border: 1px solid var(--danger-border);
+            background-color: var(--rust-soft);
+            color: var(--rust);
+            border: 1px solid var(--rust-border);
         }
 
         .danger-btn:hover {
-            background-color: rgba(255, 68, 102, 0.12);
-            box-shadow: 0 0 16px rgba(255, 68, 102, 0.06);
+            background-color: rgba(139, 58, 58, 0.16);
+            box-shadow: none;
         }
 
         .btn-sm {
-            font-size: 13px;
+            font-size: 14px;
             padding: 7px 16px;
         }
 
@@ -321,35 +328,35 @@
         }
 
         .select-wrap label {
-            font-size: 14px;
-            color: var(--text-secondary);
+            font-size: 15px;
+            color: var(--ink-faded);
             font-weight: 400;
             white-space: nowrap;
+            font-style: italic;
         }
 
         .select-wrap select {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg-elevated);
-            color: var(--text-primary);
-            border: 1px solid var(--border-glow);
+            font-family: 'EB Garamond', Georgia, serif;
+            background: var(--parchment-light);
+            color: var(--ink);
+            border: 1px solid var(--parchment-deep);
             border-radius: var(--radius-sm);
             padding: 6px 28px 6px 12px;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 500;
             outline: none;
             cursor: pointer;
             transition: border-color var(--transition);
             appearance: none;
             -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23b07aff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%239c5e3c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 10px center;
         }
 
         .select-wrap select:hover,
         .select-wrap select:focus {
-            border-color: var(--purple);
-            box-shadow: 0 0 12px rgba(176, 122, 255, 0.06);
+            border-color: var(--terracotta);
         }
 
         /* ---- Image Grid ---- */
@@ -359,16 +366,16 @@
             gap: 10px;
             margin-bottom: 0;
             min-height: 100px;
-            background: var(--bg-recessed);
+            background: var(--parchment-light);
             padding: 16px;
             border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--ink-whisper);
             max-height: 260px;
             overflow-y: auto;
         }
 
         .grid::-webkit-scrollbar {
-            width: 4px;
+            width: 5px;
         }
 
         .grid::-webkit-scrollbar-track {
@@ -376,12 +383,12 @@
         }
 
         .grid::-webkit-scrollbar-thumb {
-            background: rgba(176, 122, 255, 0.15);
+            background: var(--parchment-deep);
             border-radius: 10px;
         }
 
         .grid::-webkit-scrollbar-thumb:hover {
-            background: rgba(176, 122, 255, 0.3);
+            background: var(--ink-ghost);
         }
 
         .grid-item {
@@ -393,7 +400,7 @@
             cursor: pointer;
             border: 1.5px solid transparent;
             transition: all var(--transition);
-            background: var(--bg-card);
+            background: var(--parchment-dark);
         }
 
         .grid-item img {
@@ -403,17 +410,17 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s ease;
         }
 
         .grid-item:hover {
-            border-color: var(--border-active);
+            border-color: var(--terracotta-light);
             z-index: 10;
-            box-shadow: 0 0 20px rgba(176, 122, 255, 0.08), 0 6px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: var(--shadow-card);
         }
 
         .grid-item:hover img {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         .delete-img-btn {
@@ -422,9 +429,9 @@
             right: 5px;
             width: 22px;
             height: 22px;
-            background: rgba(2, 2, 3, 0.9);
-            color: var(--danger);
-            border-radius: 5px;
+            background: rgba(244, 236, 224, 0.92);
+            color: var(--rust);
+            border-radius: 4px;
             text-align: center;
             line-height: 22px;
             cursor: pointer;
@@ -432,9 +439,8 @@
             opacity: 0;
             transition: opacity var(--transition);
             z-index: 20;
-            border: 1px solid var(--danger-border);
+            border: 1px solid var(--rust-border);
             padding: 0;
-            backdrop-filter: blur(8px);
         }
 
         .grid-item:hover .delete-img-btn {
@@ -444,11 +450,11 @@
         /* ---- Canvas ---- */
         .canvas-wrapper {
             width: 100%;
-            border: 1px solid var(--border-glow);
+            border: 1px solid var(--ink-whisper);
             border-radius: var(--radius-md);
             box-shadow: var(--shadow-elevated);
             margin-bottom: 20px;
-            background: var(--bg-recessed);
+            background: var(--parchment-light);
             overflow: hidden;
         }
 
@@ -457,7 +463,7 @@
             width: 100%;
             position: relative;
             overflow: hidden;
-            background: #010102;
+            background: var(--parchment-dark);
         }
 
         .canvas-element {
@@ -469,7 +475,7 @@
         }
 
         .canvas-element:hover {
-            border: 1px solid rgba(176, 122, 255, 0.3);
+            border: 1px solid var(--terracotta-light);
         }
 
         .canvas-element img {
@@ -485,7 +491,7 @@
             right: 0;
             width: 20px;
             height: 20px;
-            background: var(--purple);
+            background: var(--terracotta);
             cursor: se-resize;
             clip-path: polygon(100% 0, 100% 100%, 0 100%);
             opacity: 0;
@@ -493,7 +499,7 @@
         }
 
         .canvas-element:hover .resize-handle {
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
         .element-remove {
@@ -502,8 +508,8 @@
             right: 5px;
             width: 22px;
             height: 22px;
-            background: rgba(2, 2, 3, 0.9);
-            color: var(--danger);
+            background: rgba(244, 236, 224, 0.92);
+            color: var(--rust);
             border-radius: 50%;
             text-align: center;
             line-height: 20px;
@@ -511,8 +517,7 @@
             font-size: 15px;
             opacity: 0;
             transition: opacity var(--transition);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--danger-border);
+            border: 1px solid var(--rust-border);
         }
 
         .canvas-element:hover .element-remove {
@@ -520,7 +525,7 @@
         }
 
         .empty-text {
-            color: var(--text-tertiary);
+            color: var(--ink-ghost);
             font-size: 16px;
             font-style: italic;
             text-align: center;
@@ -530,7 +535,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
             font-weight: 400;
         }
 
@@ -540,9 +545,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 18px 22px;
-            background: var(--bg-card);
+            background: var(--parchment-light);
             border-radius: var(--radius-md);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--ink-whisper);
             margin-bottom: 24px;
             gap: 16px;
             flex-wrap: wrap;
@@ -555,24 +560,25 @@
         }
 
         #status {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 500;
+            font-style: italic;
             transition: color var(--transition);
         }
 
         /* ---- Collage Rows ---- */
         .collage-row {
-            background: var(--bg-card);
+            background: var(--parchment-light);
             border-radius: var(--radius-md);
             padding: 20px;
             margin-bottom: 14px;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--ink-whisper);
             transition: all var(--transition);
         }
 
         .collage-row:hover {
-            border-color: var(--border-glow);
-            box-shadow: 0 0 24px rgba(176, 122, 255, 0.04), 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-color: var(--parchment-deep);
+            box-shadow: var(--shadow-card);
         }
 
         .collage-row-header {
@@ -584,10 +590,11 @@
         }
 
         .collage-row-title {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-weight: 400;
-            font-size: 17px;
-            color: var(--text-primary);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            font-size: 18px;
+            color: var(--ink);
+            letter-spacing: 0.5px;
         }
 
         .collage-row-actions {
@@ -599,7 +606,7 @@
             aspect-ratio: 16/9;
             width: 100%;
             max-width: 100%;
-            background: #010102;
+            background: var(--parchment-dark);
             position: relative;
             overflow: hidden;
             border-radius: var(--radius-sm);
@@ -617,11 +624,11 @@
             position: fixed;
             pointer-events: none;
             z-index: 9999;
-            border: 1px solid var(--border-glow);
+            border: 1px solid var(--parchment-deep);
             box-shadow: var(--shadow-elevated);
             border-radius: var(--radius-sm);
             overflow: hidden;
-            background: var(--bg-recessed);
+            background: var(--parchment-light);
         }
 
         #hoverPreviewImg {
@@ -636,50 +643,46 @@
             text-align: center;
             margin-top: 56px;
             padding-top: 32px;
-            border-top: 1px solid var(--border-subtle);
+            border-top: 1px solid var(--ink-whisper);
         }
 
         .page-footer p {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-weight: 400;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 300;
             font-style: italic;
             font-size: 15px;
-            color: var(--text-tertiary);
+            color: var(--ink-ghost);
             margin: 0;
+            letter-spacing: 2px;
         }
 
         /* ---- Animations ---- */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .section {
-            animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+            animation: fadeIn 0.6s ease both;
         }
 
         .section:nth-child(1) { animation-delay: 0.05s; }
-        .section:nth-child(2) { animation-delay: 0.12s; }
-        .section:nth-child(3) { animation-delay: 0.19s; }
+        .section:nth-child(2) { animation-delay: 0.15s; }
+        .section:nth-child(3) { animation-delay: 0.25s; }
 
         .page-header {
-            animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+            animation: fadeIn 0.6s ease both;
         }
 
         /* ---- Responsive ---- */
         @media (max-width: 640px) {
             .page-wrapper {
-                padding: 24px 16px 60px;
+                padding: 28px 20px 60px;
             }
 
             .page-header h1 {
                 font-size: 36px;
+                letter-spacing: 4px;
             }
 
             .section-header {
@@ -690,10 +693,6 @@
             .action-bar {
                 flex-direction: column;
                 align-items: flex-start;
-            }
-
-            .card {
-                padding: 20px;
             }
         }
     </style>
@@ -707,15 +706,18 @@
 
     <div class="page-wrapper">
         <header class="page-header">
-            <h1><span class="psyche">Psyche</span><span class="tab">Tab</span></h1>
-            <p class="subtitle">Your images, your collages, your new tab — a little window into your mind.</p>
+            <h1><span class="psi">Psyche</span>Tab</h1>
+            <p class="tagline">&#x2014; for the soul &#x2014;</p>
+            <p class="subtitle">Compose your images into collages, and let every new tab reflect a piece of your inner world.</p>
         </header>
+
+        <div class="greek-border"></div>
 
         <!-- Section 1: Image Library -->
         <div class="section">
             <div class="section-header">
                 <div class="section-label">
-                    <div class="section-number">1</div>
+                    <span class="section-numeral">I.</span>
                     <h2 class="section-title">Image Library</h2>
                 </div>
                 <div class="section-actions">
@@ -733,7 +735,7 @@
             </div>
 
             <div class="upload-area" id="drop-zone">
-                <span class="upload-icon">+</span>
+                <span class="upload-icon">&#x271A;</span>
                 <span class="upload-title">Add Images</span>
                 <span class="upload-hint">Drop files here or click to browse</span>
                 <input type="file" id="imageUpload" multiple accept="image/png, image/jpeg, image/webp, image/gif">
@@ -744,24 +746,24 @@
             </div>
         </div>
 
-        <div class="section-divider"></div>
+        <div class="section-divider"><span class="ornament">&#x2766;</span></div>
 
         <!-- Section 2: Construct Collage -->
         <div class="section">
             <div class="section-header">
                 <div class="section-label">
-                    <div class="section-number">2</div>
+                    <span class="section-numeral">II.</span>
                     <h2 class="section-title">Construct Collage</h2>
                 </div>
             </div>
 
-            <p style="color: var(--text-secondary); font-size: 15px; margin: -8px 0 16px 38px; font-weight: 300;">
+            <p style="color: var(--ink-faded); font-size: 16px; margin: -8px 0 16px 42px; font-style: italic;">
                 Click images above to add them, then drag to position and resize from the corner.
             </p>
 
             <div class="canvas-wrapper">
                 <div id="collage-canvas">
-                    <div class="empty-text" id="canvas-empty">Click images from your library to start building.</div>
+                    <div class="empty-text" id="canvas-empty">Click images from your library to begin composing.</div>
                 </div>
             </div>
 
@@ -775,13 +777,13 @@
             </div>
         </div>
 
-        <div class="section-divider"></div>
+        <div class="section-divider"><span class="ornament">&#x2766;</span></div>
 
         <!-- Section 3: Saved Backgrounds -->
         <div class="section">
             <div class="section-header">
                 <div class="section-label">
-                    <div class="section-number">3</div>
+                    <span class="section-numeral">III.</span>
                     <h2 class="section-title">Saved Backgrounds</h2>
                 </div>
                 <div class="section-actions">
@@ -790,7 +792,7 @@
             </div>
 
             <div id="collages-container">
-                <div class="empty-text" style="position: static; padding: 0; transform: none;">No saved backgrounds yet — build one above!</div>
+                <div class="empty-text" style="position: static; padding: 0; transform: none;">No saved backgrounds yet — compose one above.</div>
             </div>
         </div>
 
