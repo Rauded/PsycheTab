@@ -58,6 +58,7 @@
         .menu-item-kofi {
             background: #f45d22;
             color: #fff;
+            text-align: center;
         }
 
         .menu-item-kofi:hover {
@@ -68,11 +69,7 @@
 <body>
     <div class="brand"><span class="logo">Psyche</span>Tab</div>
     <a class="menu-item menu-item-settings" id="open-settings">Settings</a>
-    <a class="menu-item menu-item-kofi" href="https://ko-fi.com/rauded" target="_blank">☕ Support on Ko-fi</a>
-    <script>
-        document.getElementById('open-settings').addEventListener('click', () => {
-            chrome.runtime.openOptionsPage();
-        });
-    </script>
+    <a class="menu-item menu-item-kofi" href="https://ko-fi.com/rauded" target="_blank">☕ Support me on Ko-fi</a>
+    <script src="popup.js"></script>
 </body>
 </html>
