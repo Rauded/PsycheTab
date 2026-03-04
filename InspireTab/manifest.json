@@ -7,6 +7,9 @@
     "newtab": "newtab.html"
   },
   "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html"
+  },
   "permissions": [
     "storage",
     "unlimitedStorage"

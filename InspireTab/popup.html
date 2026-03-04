@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: #ededed;
+            width: 220px;
+            padding: 16px;
+        }
+
+        .brand {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 14px;
+        }
+
+        .brand .logo {
+            color: #7b2fff;
+        }
+
+        .menu-item {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .menu-item-settings {
+            background: #111;
+            color: #ededed;
+            border: 1px solid #222;
+            margin-bottom: 8px;
+        }
+
+        .menu-item-settings:hover {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .menu-item-kofi {
+            background: #f45d22;
+            color: #fff;
+        }
+
+        .menu-item-kofi:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="brand"><span class="logo">Psyche</span>Tab</div>
+    <a class="menu-item menu-item-settings" id="open-settings">Settings</a>
+    <a class="menu-item menu-item-kofi" href="https://ko-fi.com/rauded" target="_blank">☕ Support on Ko-fi</a>
+    <script>
+        document.getElementById('open-settings').addEventListener('click', () => {
+            chrome.runtime.openOptionsPage();
+        });
+    </script>
+</body>
+</html>

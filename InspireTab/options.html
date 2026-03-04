@@ -587,6 +587,23 @@
             margin: 0;
         }
 
+        .page-footer a.kofi-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 18px;
+            background: #f45d22;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: opacity var(--transition);
+        }
+
+        .page-footer a.kofi-link:hover {
+            opacity: 0.85;
+        }
+
         /* ---- Responsive ---- */
         @media (max-width: 640px) {
             .page-wrapper {
@@ -704,20 +721,12 @@
 
         <footer class="page-footer">
             <p>Made with ❤️</p>
+            <a class="kofi-link" href="https://ko-fi.com/rauded" target="_blank">☕ Support Me on Ko-fi</a>
         </footer>
     </div>
 
     <script src="localforage.js"></script>
     <script src="options.js"></script>
-    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-    <script>
-      kofiWidgetOverlay.draw('rauded', {
-        'type': 'floating-chat',
-        'floating-chat.donateButton.text': 'Support Me',
-        'floating-chat.donateButton.background-color': '#f45d22',
-        'floating-chat.donateButton.text-color': '#fff'
-      });
-    </script>
 </body>
 
 </html>
