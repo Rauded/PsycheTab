@@ -1,0 +1,44 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0a0a0a; /* Deep aesthetic black */
+    overflow: hidden; /* No scrollbars ever */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#collage-container {
+    position: relative;
+    width: 90vw;
+    height: 90vh;
+    opacity: 0; 
+    animation: fadeIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; /* Cinematic fade in */
+}
+
+/* The style for individual images */
+.collage-img {
+    position: absolute;
+    border-radius: 4px; /* Slight rounding for elegance */
+    /* Utmost attention to detail: multi-layered soft shadow for depth */
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.4), 
+        0 1px 3px rgba(0,0,0,0.2),
+        inset 0 0 0 1px rgba(255,255,255,0.05); /* Subtle rim light */
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    object-fit: cover;
+    user-select: none;
+    mix-blend-mode: screen; /* Nice aesthetic touch */
+}
+
+/* Aesthetic interaction */
+.collage-img:hover {
+    transform: scale(1.02) !important; /* Slight lift on hover */
+    z-index: 1000 !important; /* Bring to front */
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}

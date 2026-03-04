@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "InspireTab Collage",
+  "version": "1.0",
+  "description": "An aesthetic, rotating collage on every new tab.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ]
+}
