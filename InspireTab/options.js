@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     rotationFreq.value = localStorage.getItem('rotationFreq') || 'tab';
     rotationFreq.addEventListener('change', (e) => {
         localStorage.setItem('rotationFreq', e.target.value);
-        showStatus("Rotation frequency updated.", "#4CAF50");
+        showStatus("Rotation frequency updated.", "#7db88a");
         setTimeout(() => showStatus(""), 2000);
     });
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderState();
     } catch (e) {
         console.error("Error loading data", e);
-        showStatus("Error loading saved data.", "#ff4444");
+        showStatus("Error loading saved data.", "#c45c5c");
     }
 
     // Drag & Drop
@@ -96,9 +96,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     async function handleFiles(files) {
         if (!files || files.length === 0) return;
         const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
-        if (validFiles.length === 0) return showStatus("Please drop valid image files.", "#ff4444");
+        if (validFiles.length === 0) return showStatus("Please drop valid image files.", "#c45c5c");
 
-        showStatus("Processing...", "#ffffff");
+        showStatus("Processing...", "#f0e8dd");
         try {
             const results = await Promise.all(validFiles.map(file => new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -111,11 +111,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (!imageLibrary.includes(img)) imageLibrary.push(img);
             });
             await localforage.setItem('imageLibrary', imageLibrary);
-            showStatus("Images uploaded.", "#4CAF50");
+            showStatus("Images uploaded.", "#7db88a");
             setTimeout(() => showStatus(""), 3000);
             renderLibrary();
         } catch (e) {
-            showStatus("Upload error", "#ff4444");
+            showStatus("Upload error", "#c45c5c");
         }
     }
 
@@ -337,13 +337,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             title.textContent = `${collageObj.name || ('Background ' + (index + 1))} (${numItems} items)`;
 
             const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'collage-row-actions';
 
             const renameBtn = document.createElement('button');
-            renameBtn.style.color = 'white';
-            renameBtn.style.backgroundColor = 'transparent';
-            renameBtn.style.border = '1px solid rgba(255,255,255,0.2)';
+            renameBtn.className = 'btn-secondary btn-sm';
             renameBtn.textContent = 'Rename';
-            renameBtn.style.padding = '6px 12px'; renameBtn.style.marginRight = '8px';
             renameBtn.onclick = async () => {
                 const newName = prompt("Enter a new name for this background:", collageObj.name);
                 if (newName && newName.trim() !== '') {
@@ -354,9 +352,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             };
 
             const delBtn = document.createElement('button');
-            delBtn.className = 'danger-btn';
+            delBtn.className = 'danger-btn btn-sm';
             delBtn.textContent = 'Delete';
-            delBtn.style.padding = '6px 12px';
             delBtn.onclick = async () => {
                 if (confirm(`Remove ${collageObj.name || ('Background ' + (index + 1))}?`)) {
                     collages.splice(index, 1);
@@ -395,7 +392,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     autoBtn.addEventListener('click', async () => {
         if (canvasElements.length === 0) return;
 
-        showStatus("Calculating seamless layout...", "#ffffff");
+        showStatus("Calculating seamless layout...", "#f0e8dd");
 
         // 1. Get natural dimensions for all current canvas elements
         const imagesData = await Promise.all(canvasElements.map(el => {
@@ -476,14 +473,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderCanvas();
         setTimeout(() => canvas.style.transition = '', 300);
 
-        showStatus("Layout optimized!", "#4CAF50");
+        showStatus("Layout optimized!", "#7db88a");
         setTimeout(() => showStatus(""), 2000);
     });
 
     saveBtn.addEventListener('click', async () => {
         if (canvasElements.length === 0) return;
 
-        showStatus("Saving...", "#4CAF50");
+        showStatus("Saving...", "#7db88a");
         saveBtn.disabled = true;
 
         // Deep clone current layout
@@ -496,14 +493,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         try {
             await localforage.setItem('collages', collages);
-            showStatus("Layout saved! Open new tab to view.", "#4CAF50");
+            showStatus("Layout saved! Open new tab to view.", "#7db88a");
             renderCollages();
             setTimeout(() => { showStatus(""); saveBtn.disabled = false; }, 3000);
 
             // Optionally clear canvas? We'll leave it in case they want to adjust and save variants.
         } catch (e) {
             console.error(e);
-            showStatus("Error saving canvas.", "#ff4444");
+            showStatus("Error saving canvas.", "#c45c5c");
             saveBtn.disabled = false;
         }
     });
@@ -512,7 +509,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (canvasElements.length > 0 && confirm("Clear the canvas? Unsaved changes will be lost.")) {
             canvasElements = [];
             renderCanvas();
-            showStatus("Canvas cleared.", "#ffffff");
+            showStatus("Canvas cleared.", "#f0e8dd");
             setTimeout(() => showStatus(""), 2000);
         }
     });
