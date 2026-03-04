@@ -6,7 +6,9 @@
     <title>PsycheTab Settings</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <style>
         *,
         *::before,
@@ -588,10 +590,13 @@
         }
 
         .kofi-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 14px;
             padding: 10px 20px;
             background: #f45d22;
             color: #fff;
@@ -600,14 +605,14 @@
             border-radius: 32px;
             border: none;
             cursor: pointer;
-            transition: opacity var(--transition);
+            transition: all var(--transition);
+            box-shadow: 0 4px 12px rgba(244, 93, 34, 0.3);
         }
 
         .kofi-btn:hover {
-            opacity: 0.85;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(244, 93, 34, 0.4);
             background: #f45d22;
-            transform: none;
-            box-shadow: none;
         }
 
         .kofi-btn img {
@@ -694,7 +699,8 @@
             </div>
 
             <p style="color: var(--text-secondary); font-size: 13px; margin: -4px 0 12px 0;">
-                Click images above to add them. Drag to move, corner to resize, top handle to rotate. Right-click for layer order.
+                Click images above to add them. Drag to move, corner to resize, top handle to rotate. Right-click for
+                layer order.
             </p>
 
             <div class="canvas-wrapper">
@@ -725,13 +731,15 @@
             </div>
 
             <div id="collages-container">
-                <div class="empty-text" style="position: static; padding: 0; transform: none;">No saved backgrounds yet.</div>
+                <div class="empty-text" style="position: static; padding: 0; transform: none;">No saved backgrounds yet.
+                </div>
             </div>
         </div>
 
         <footer class="page-footer">
             <p>Made with ❤️</p>
-            <button class="kofi-btn" id="donateBtn"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="">Support me</button>
+            <button class="kofi-btn" id="donateBtn"><img src="https://storage.ko-fi.com/cdn/cup-border.png"
+                    alt="">Support me</button>
         </footer>
     </div>
 
