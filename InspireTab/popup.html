@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <style>
@@ -55,33 +56,43 @@
             border-color: #333;
         }
 
-        .menu-item-kofi {
+        .kofi-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 8px;
+            margin-top: 2px;
+            padding: 10px 20px;
             background: #f45d22;
             color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            font-weight: 700;
             font-size: 14px;
+            font-weight: 700;
             border-radius: 32px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
         }
 
-        .menu-item-kofi:hover {
-            opacity: 0.9;
+        .kofi-btn:hover {
+            opacity: 0.85;
+            background: #f45d22;
+            transform: none;
+            box-shadow: none;
         }
 
-        .kofi-icon {
-            width: 26px;
-            height: 26px;
-            flex-shrink: 0;
+        .kofi-btn img {
+            height: 20px;
         }
     </style>
 </head>
+
 <body>
     <div class="brand"><span class="logo">Psyche</span>Tab</div>
     <a class="menu-item menu-item-settings" id="open-settings">Settings</a>
-    <a class="menu-item menu-item-kofi" id="open-kofi">☕ Support me</a>
+    <button class="kofi-btn" id="open-kofi"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="">Support
+        me</button>
     <script src="popup.js"></script>
 </body>
+
 </html>
