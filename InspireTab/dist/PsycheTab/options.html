@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PsycheTab Settings</title>
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #000000;
+            --bg-card: #0a0a0a;
+            --bg-elevated: #111111;
+            --bg-hover: #1a1a1a;
+            --border: #222222;
+            --border-hover: #333333;
+            --text: #ededed;
+            --text-secondary: #888888;
+            --text-tertiary: #555555;
+            --white: #ffffff;
+            --danger: #ff4444;
+            --danger-soft: rgba(255, 68, 68, 0.08);
+            --danger-border: rgba(255, 68, 68, 0.2);
+            --success: #50e3c2;
+            --logo-purple: #7b2fff;
+            --logo-glow: rgba(123, 47, 255, 0.4);
+            --resize-accent: #00d4ff;
+            --resize-accent-glow: rgba(0, 212, 255, 0.45);
+            --radius: 8px;
+            --transition: 0.15s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .page-wrapper {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ---- Header ---- */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-family: 'Geist Mono', 'SF Mono', monospace;
+            font-weight: 500;
+            font-size: 36px;
+            letter-spacing: -0.5px;
+            margin: 0;
+            color: var(--white);
+        }
+
+        .page-header h1 .logo {
+            color: var(--logo-purple);
+            text-shadow: 0 0 20px var(--logo-glow), 0 0 40px rgba(123, 47, 255, 0.15);
+        }
+
+        .page-header .subtitle {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 14px;
+            font-weight: 400;
+            text-align: right;
+            max-width: 320px;
+        }
+
+        /* ---- Section ---- */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+            margin: 0;
+            letter-spacing: -0.2px;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 32px 0;
+        }
+
+        /* ---- Upload Area ---- */
+        .upload-area {
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+            margin-bottom: 16px;
+            background: var(--bg-card);
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--border-hover);
+            background: var(--bg-elevated);
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--text-tertiary);
+        }
+
+        .upload-title {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 2px;
+            color: var(--text);
+        }
+
+        .upload-hint {
+            color: var(--text-tertiary);
+            font-size: 13px;
+        }
+
+        /* ---- Buttons ---- */
+        button {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--bg);
+            border: none;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            background-color: var(--bg-elevated);
+            color: var(--text-tertiary);
+            cursor: not-allowed;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-elevated);
+            border-color: var(--border-hover);
+            opacity: 1;
+        }
+
+        .danger-btn {
+            background-color: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .danger-btn:hover {
+            background-color: rgba(255, 68, 68, 0.12);
+            opacity: 1;
+        }
+
+        .btn-sm {
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+
+        /* ---- Select ---- */
+        .select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .select-wrap label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .select-wrap select {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-elevated);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 6px 28px 6px 10px;
+            font-size: 13px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            transition: border-color var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+        }
+
+        .select-wrap select:hover,
+        .select-wrap select:focus {
+            border-color: var(--border-hover);
+        }
+
+        /* ---- Image Grid ---- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+            gap: 8px;
+            min-height: 80px;
+            background: var(--bg-card);
+            padding: 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .grid::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .grid::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .grid::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .grid-item {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: border-color var(--transition);
+            background: var(--bg-elevated);
+        }
+
+        .grid-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid-item:hover {
+            border-color: var(--border-hover);
+            z-index: 10;
+        }
+
+        .delete-img-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--danger);
+            border-radius: 4px;
+            text-align: center;
+            line-height: 20px;
+            cursor: pointer;
+            font-size: 10px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            z-index: 20;
+            border: 1px solid var(--danger-border);
+            padding: 0;
+        }
+
+        .grid-item:hover .delete-img-btn {
+            opacity: 1;
+        }
+
+        /* ---- Canvas ---- */
+        .canvas-wrapper {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        #collage-canvas {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-card);
+        }
+
+        .canvas-element {
+            position: absolute;
+            cursor: move;
+            border: 1px solid transparent;
+            box-sizing: border-box;
+            transition: border-color var(--transition);
+        }
+
+        .canvas-element:hover {
+            border: 1px solid var(--border-hover);
+        }
+
+        .canvas-element img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .resize-handle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 22px;
+            height: 22px;
+            background: var(--resize-accent);
+            cursor: se-resize;
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            opacity: 0;
+            transition: opacity var(--transition);
+            box-shadow: 0 0 12px var(--resize-accent-glow);
+        }
+
+        .canvas-element:hover .resize-handle {
+            opacity: 0.95;
+        }
+
+        .rotate-handle {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 28px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            cursor: grab;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            user-select: none;
+        }
+
+        .rotate-handle:active {
+            cursor: grabbing;
+        }
+
+        .canvas-element:hover .rotate-handle {
+            opacity: 1;
+        }
+
+        /* ---- Context Menu ---- */
+        .context-menu {
+            position: fixed;
+            z-index: 10000;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            padding: 4px;
+            min-width: 160px;
+        }
+
+        .context-menu-item {
+            padding: 8px 12px;
+            font-size: 13px;
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background var(--transition);
+        }
+
+        .context-menu-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .element-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 28px;
+            height: 28px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--danger);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            cursor: pointer;
+            font-size: 20px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            border: 1px solid var(--danger-border);
+        }
+
+        .canvas-element:hover .element-remove {
+            opacity: 1;
+        }
+
+        .empty-text {
+            color: var(--text-tertiary);
+            font-size: 14px;
+            text-align: center;
+            width: 100%;
+            padding: 20px 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ---- Action Bar ---- */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-bar-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        #status {
+            font-size: 13px;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+
+        /* ---- Collage Rows ---- */
+        .collage-row {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            transition: border-color var(--transition);
+        }
+
+        .collage-row:hover {
+            border-color: var(--border-hover);
+        }
+
+        .collage-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .collage-row-title {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .collage-row-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .preview-mini-canvas {
+            aspect-ratio: 16/9;
+            width: 100%;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .preview-mini-canvas img {
+            position: absolute;
+            object-fit: cover;
+        }
+
+        /* ---- Hover Preview ---- */
+        #hoverPreview {
+            display: none;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border: 1px solid var(--border);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        #hoverPreviewImg {
+            max-width: 400px;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ---- Footer ---- */
+        .page-footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .page-footer p {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+
+        .kofi-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f45d22;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 32px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 4px 12px rgba(244, 93, 34, 0.3);
+        }
+
+        .kofi-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(244, 93, 34, 0.4);
+            background: #f45d22;
+        }
+
+        .kofi-btn img {
+            height: 20px;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 640px) {
+            .page-wrapper {
+                padding: 24px 16px 60px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .page-header .subtitle {
+                text-align: left;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hover Preview Element -->
+    <div id="hoverPreview">
+        <img id="hoverPreviewImg" src="">
+    </div>
+
+    <div class="page-wrapper">
+        <header class="page-header">
+            <h1><span class="logo">Psyche</span>Tab</h1>
+            <p class="subtitle">Build collage backgrounds for your new tab.</p>
+        </header>
+
+        <!-- Section 1: Image Library -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Image Library</h2>
+                <div class="section-actions">
+                    <div class="select-wrap">
+                        <label for="rotationFreq">Rotate:</label>
+                        <select id="rotationFreq">
+                            <option value="tab">Every New Tab</option>
+                            <option value="15min">Every 15 Minutes</option>
+                            <option value="1hour">Every Hour</option>
+                            <option value="1day">Every Day</option>
+                        </select>
+                    </div>
+                    <button id="clearLibrary" class="danger-btn btn-sm">Clear Library</button>
+                </div>
+            </div>
+
+            <div class="upload-area" id="drop-zone">
+                <span class="upload-icon">+</span>
+                <span class="upload-title">Add Images</span>
+                <span class="upload-hint">Drop files here or click to browse</span>
+                <input type="file" id="imageUpload" multiple accept="image/png, image/jpeg, image/webp, image/gif">
+            </div>
+
+            <div class="grid library-grid" id="library-container">
+                <!-- Render images here -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 2: Construct Collage -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Construct Collage</h2>
+            </div>
+
+            <p style="color: var(--text-secondary); font-size: 13px; margin: -4px 0 12px 0;">
+                Click images above to add them. Drag to move, corner to resize, top handle to rotate. Right-click for
+                layer order.
+            </p>
+
+            <div class="canvas-wrapper">
+                <div id="collage-canvas">
+                    <div class="empty-text" id="canvas-empty">Click images from your library to start.</div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div class="action-bar-buttons">
+                    <button id="clearCanvas" class="danger-btn">Clear Canvas</button>
+                    <button id="autoArrange" class="btn-secondary">Auto-Arrange</button>
+                    <button id="saveCollage" disabled>Save Layout</button>
+                </div>
+                <span id="status"></span>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 3: Saved Backgrounds -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Saved Backgrounds</h2>
+                <div class="section-actions">
+                    <button id="clearCollages" class="danger-btn btn-sm">Delete All</button>
+                </div>
+            </div>
+
+            <div id="collages-container">
+                <div class="empty-text" style="position: static; padding: 0; transform: none;">No saved backgrounds yet.
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <p>Made with ❤️</p>
+            <button class="kofi-btn" id="donateBtn"><img src="https://storage.ko-fi.com/cdn/cup-border.png"
+                    alt="">Support me</button>
+        </footer>
+    </div>
+
+    <script src="localforage.js"></script>
+    <script src="options.js"></script>
+</body>
+
+</html>

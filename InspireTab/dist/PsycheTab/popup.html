@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: #ededed;
+            width: 220px;
+            padding: 16px;
+        }
+
+        .brand {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 14px;
+        }
+
+        .brand .logo {
+            color: #7b2fff;
+        }
+
+        .menu-item {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .menu-item-settings {
+            background: #111;
+            color: #ededed;
+            border: 1px solid #222;
+            margin-bottom: 8px;
+        }
+
+        .menu-item-settings:hover {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .kofi-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 8px;
+            margin-top: 2px;
+            padding: 10px 20px;
+            background: #f45d22;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 32px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .kofi-btn:hover {
+            opacity: 0.85;
+            background: #f45d22;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .kofi-btn img {
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="brand"><span class="logo">Psyche</span>Tab</div>
+    <a class="menu-item menu-item-settings" id="open-settings">Settings</a>
+    <button class="kofi-btn" id="open-kofi"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="">Support
+        me</button>
+    <script src="popup.js"></script>
+</body>
+
+</html>

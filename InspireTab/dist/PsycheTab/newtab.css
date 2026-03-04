@@ -1,0 +1,42 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0a0a0a;
+    /* Deep aesthetic black */
+    overflow: hidden;
+    /* No scrollbars ever */
+}
+
+#collage-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    animation: fadeIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    /* Cinematic fade in */
+}
+
+/* 
+  The new seamless aesthetic.
+  Images sit exactly beside each other with no gaps if placed that way via the builder.
+*/
+.collage-img {
+    position: absolute;
+    object-fit: cover;
+    user-select: none;
+    pointer-events: none;
+    /* No interaction, works purely as a seamless background now */
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PsycheTab",
-  "version": "1.0",
+  "version": "1.0.1",
   "description": "An aesthetic, rotating collage on every new tab.",
   "icons": {
     "16": "icons/icon16.png",
@@ -20,9 +20,5 @@
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
     }
-  },
-  "permissions": [
-    "storage",
-    "unlimitedStorage"
-  ]
+  }
 }
