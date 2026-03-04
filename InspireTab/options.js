@@ -2,183 +2,281 @@ document.addEventListener("DOMContentLoaded", async () => {
     const imageUpload = document.getElementById('imageUpload');
     const dropZone = document.getElementById('drop-zone');
     const libraryContainer = document.getElementById('library-container');
-    const stagingContainer = document.getElementById('staging-container');
+    const canvas = document.getElementById('collage-canvas');
     const collagesContainer = document.getElementById('collages-container');
     const saveBtn = document.getElementById('saveCollage');
     const statusText = document.getElementById('status');
     const clearBtn = document.getElementById('clearCollages');
     const clearLibBtn = document.getElementById('clearLibrary');
+    const canvasEmptyText = document.getElementById('canvas-empty');
 
-    let imageLibrary = []; // Array of base64 strings
-    let collages = []; // Array of arrays of base64 strings
-    let stagingArray = []; // Array of base64 strings currently selected
+    // Hover preview setup
+    const hoverPreview = document.getElementById('hoverPreview');
+    const hoverPreviewImg = document.getElementById('hoverPreviewImg');
+
+    document.addEventListener('mousemove', (e) => {
+        if (hoverPreview.style.display === 'block') {
+            const xOffset = 20;
+            const yOffset = 20;
+            // Prevent preview going off-screen
+            let left = e.clientX + xOffset;
+            let top = e.clientY + yOffset;
+
+            const previewRect = hoverPreview.getBoundingClientRect();
+            if (left + previewRect.width > window.innerWidth) left = window.innerWidth - previewRect.width - 10;
+            if (top + previewRect.height > window.innerHeight) top = window.innerHeight - previewRect.height - 10;
+
+            hoverPreview.style.left = `${left}px`;
+            hoverPreview.style.top = `${top}px`;
+        }
+    });
+
+    let imageLibrary = []; // Array of base64
+    let collages = []; // Array of arrays of element metadata
+    let canvasElements = []; // Array of { id, src, x, y, w, h, z }
+    let highestZ = 10;
 
     // Load data
     try {
-        const storedLibrary = await localforage.getItem('imageLibrary');
-        const storedCollages = await localforage.getItem('collages');
+        imageLibrary = await localforage.getItem('imageLibrary') || [];
+        const storedCollages = await localforage.getItem('collages') || [];
 
-        imageLibrary = storedLibrary || [];
-        collages = storedCollages || [];
-
-        // Migrate existing collages to the library if library is empty
-        if (imageLibrary.length === 0 && collages.length > 0) {
-            collages.forEach(set => {
-                set.forEach(img => {
-                    if (!imageLibrary.includes(img)) imageLibrary.push(img);
-                });
-            });
-            await localforage.setItem('imageLibrary', imageLibrary);
+        // Handle migration from flat list to layouts
+        if (storedCollages.length > 0 && Array.isArray(storedCollages[0]) && typeof storedCollages[0][0] === 'string') {
+            console.warn("Old layout format detected. Wiping collages to switch to seamless layout format.");
+            await localforage.setItem('collages', []);
+            collages = [];
+        } else {
+            collages = storedCollages;
         }
 
         renderState();
     } catch (e) {
-        console.error("Error loading data from IndexedDB:", e);
+        console.error("Error loading data", e);
         showStatus("Error loading saved data.", "#ff4444");
     }
 
-    // Drag & Drop Handling
-    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-        dropZone.addEventListener(eventName, preventDefaults, false);
-    });
-
-    function preventDefaults(e) {
-        e.preventDefault();
-        e.stopPropagation();
-    }
-
-    ['dragenter', 'dragover'].forEach(eventName => {
-        dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
-    });
-
-    ['dragleave', 'drop'].forEach(eventName => {
-        dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
-    });
-
+    // Drag & Drop
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, preventDefaults, false));
+    function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+    ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.add('dragover'), false));
+    ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.remove('dragover'), false));
     dropZone.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
     imageUpload.addEventListener('change', (e) => handleFiles(e.target.files));
 
     async function handleFiles(files) {
         if (!files || files.length === 0) return;
-
         const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
-        if (validFiles.length === 0) {
-            showStatus("Please drop valid image files.", "#ff4444");
-            return;
-        }
+        if (validFiles.length === 0) return showStatus("Please drop valid image files.", "#ff4444");
 
-        showStatus("Processing and uploading images...", "#ffffff");
-
+        showStatus("Processing...", "#ffffff");
         try {
-            const fileReaders = validFiles.map(file => {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = e => resolve(e.target.result);
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
-                });
+            const results = await Promise.all(validFiles.map(file => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            })));
+
+            results.forEach(img => {
+                if (!imageLibrary.includes(img)) imageLibrary.push(img);
             });
-
-            const newImages = await Promise.all(fileReaders);
-
-            let addedCount = 0;
-            newImages.forEach(img => {
-                if (!imageLibrary.includes(img)) {
-                    imageLibrary.push(img);
-                    addedCount++;
-                }
-                stagingArray.push(img); // Auto-add to staging for convenience
-            });
-
             await localforage.setItem('imageLibrary', imageLibrary);
-
-            showStatus(`Successfully uploaded ${addedCount} new image(s) to library.`, "#4CAF50");
-            setTimeout(() => { showStatus(""); }, 3000);
-
-            renderState();
-            imageUpload.value = ''; // Reset input
+            showStatus("Images uploaded.", "#4CAF50");
+            setTimeout(() => showStatus(""), 3000);
+            renderLibrary();
         } catch (e) {
-            console.error("Upload error:", e);
-            showStatus("An error occurred while reading the images.", "#ff4444");
+            showStatus("Upload error", "#ff4444");
         }
     }
 
     function renderState() {
         renderLibrary();
-        renderStaging();
+        renderCanvas();
         renderCollages();
     }
 
     function renderLibrary() {
         libraryContainer.innerHTML = '';
         if (imageLibrary.length === 0) {
-            libraryContainer.innerHTML = '<div class="empty-text">No images in library. Upload some above!</div>';
+            libraryContainer.innerHTML = '<div class="empty-text" style="position:static; transform:none; padding:10px;">No images in library.</div>';
             return;
         }
 
-        // Render in reverse so newest is first
         [...imageLibrary].reverse().forEach((imgBase64, reverseIndex) => {
-            const index = imageLibrary.length - 1 - reverseIndex;
-
             const div = document.createElement('div');
             div.className = 'grid-item';
-            div.title = 'Click to add to new collage';
 
             const img = document.createElement('img');
             img.src = imgBase64;
 
             div.appendChild(img);
-            div.addEventListener('click', () => {
-                stagingArray.push(imgBase64);
-                renderStaging();
+
+            // Hover logic
+            div.addEventListener('mouseenter', () => {
+                hoverPreviewImg.src = imgBase64;
+                hoverPreview.style.display = 'block';
             });
+            div.addEventListener('mouseleave', () => {
+                hoverPreview.style.display = 'none';
+                hoverPreviewImg.src = '';
+            });
+
+            div.addEventListener('click', () => addImageToCanvas(imgBase64));
 
             libraryContainer.appendChild(div);
         });
     }
 
-    function renderStaging() {
-        stagingContainer.innerHTML = '';
-        if (stagingArray.length === 0) {
-            stagingContainer.innerHTML = '<div class="empty-text">Click images from your library above to add them here.</div>';
+    function addImageToCanvas(src) {
+        // Find natural aspect ratio to drop at a reasonable size
+        const imgObj = new Image();
+        imgObj.src = src;
+        imgObj.onload = () => {
+            const aspect = imgObj.naturalHeight / imgObj.naturalWidth;
+            const w = 30; // 30% of canvas width by default
+            const h = w * aspect * (canvas.clientWidth / canvas.clientHeight); // correct % height maintaining ratio
+
+            canvasElements.push({
+                id: Date.now() + Math.random().toString(),
+                src: src,
+                x: 50 - w / 2,
+                y: 50 - h / 2,
+                w: w,
+                h: h,
+                z: ++highestZ
+            });
+            renderCanvas();
+        };
+    }
+
+    function renderCanvas() {
+        // Clear all except the empty text
+        Array.from(canvas.children).forEach(c => {
+            if (c.id !== 'canvas-empty') {
+                canvas.removeChild(c);
+            }
+        });
+
+        if (canvasElements.length === 0) {
+            canvasEmptyText.style.display = 'block';
             saveBtn.disabled = true;
             return;
         }
 
+        canvasEmptyText.style.display = 'none';
         saveBtn.disabled = false;
 
-        stagingArray.forEach((imgBase64, index) => {
-            const div = document.createElement('div');
-            div.className = 'grid-item';
-            div.title = 'Click to remove';
+        canvasElements.forEach(el => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'canvas-element';
+            wrapper.style.left = `${el.x}%`;
+            wrapper.style.top = `${el.y}%`;
+            wrapper.style.width = `${el.w}%`;
+            wrapper.style.height = `${el.h}%`;
+            wrapper.style.zIndex = el.z;
 
             const img = document.createElement('img');
-            img.src = imgBase64;
+            img.src = el.src;
 
-            const overlay = document.createElement('div');
-            overlay.className = 'remove-overlay';
-            overlay.textContent = "Remove";
+            const removeBtn = document.createElement('div');
+            removeBtn.className = 'element-remove';
+            removeBtn.innerHTML = '×';
+            removeBtn.onclick = (e) => {
+                e.stopPropagation();
+                canvasElements = canvasElements.filter(c => c.id !== el.id);
+                renderCanvas();
+            };
 
-            div.appendChild(img);
-            div.appendChild(overlay);
+            const resizeHandle = document.createElement('div');
+            resizeHandle.className = 'resize-handle';
 
-            div.addEventListener('click', () => {
-                stagingArray.splice(index, 1);
-                renderStaging();
+            wrapper.appendChild(img);
+            wrapper.appendChild(removeBtn);
+            wrapper.appendChild(resizeHandle);
+            canvas.appendChild(wrapper);
+
+            // Interaction logic
+            let isDragging = false;
+            let isResizing = false;
+
+            wrapper.addEventListener('mousedown', (e) => {
+                if (e.target === resizeHandle || e.target === removeBtn) return;
+                e.preventDefault();
+                isDragging = true;
+
+                // Bring to front
+                el.z = ++highestZ;
+                wrapper.style.zIndex = el.z;
+
+                const startX = e.clientX;
+                const startY = e.clientY;
+                const startLeft = el.x;
+                const startTop = el.y;
+                const rect = canvas.getBoundingClientRect();
+
+                const onMouseMove = (moveEvent) => {
+                    if (!isDragging) return;
+                    const dx = moveEvent.clientX - startX;
+                    const dy = moveEvent.clientY - startY;
+                    el.x = startLeft + (dx / rect.width) * 100;
+                    el.y = startTop + (dy / rect.height) * 100;
+                    wrapper.style.left = `${el.x}%`;
+                    wrapper.style.top = `${el.y}%`;
+                };
+
+                const onMouseUp = () => {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                };
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
             });
 
-            stagingContainer.appendChild(div);
+            resizeHandle.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                isResizing = true;
+
+                el.z = ++highestZ;
+                wrapper.style.zIndex = el.z;
+
+                const startX = e.clientX;
+                const startY = e.clientY;
+                const startWidth = el.w;
+                const startHeight = el.h;
+                const rect = canvas.getBoundingClientRect();
+
+                const onMouseMove = (moveEvent) => {
+                    if (!isResizing) return;
+                    const dx = moveEvent.clientX - startX;
+                    const dy = moveEvent.clientY - startY;
+                    el.w = Math.max(2, startWidth + (dx / rect.width) * 100);
+                    el.h = Math.max(2, startHeight + (dy / rect.height) * 100);
+                    wrapper.style.width = `${el.w}%`;
+                    wrapper.style.height = `${el.h}%`;
+                };
+
+                const onMouseUp = () => {
+                    isResizing = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                };
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+            });
         });
     }
 
-    function renderCollages() {
+    renderCollages = function () {
         collagesContainer.innerHTML = '';
         if (collages.length === 0) {
-            collagesContainer.innerHTML = '<div class="empty-text">You don\'t have any saved collages yet.</div>';
+            collagesContainer.innerHTML = '<div class="empty-text" style="position:static; transform:none;">You don\'t have any saved backgrounds yet.</div>';
             return;
         }
 
-        collages.forEach((collageSet, index) => {
+        collages.forEach((layoutArray, index) => {
             const row = document.createElement('div');
             row.className = 'collage-row';
 
@@ -187,84 +285,87 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const title = document.createElement('div');
             title.className = 'collage-row-title';
-            title.textContent = `Collage Set ${index + 1} (${collageSet.length} images)`;
+            title.textContent = `Background ${index + 1} (${layoutArray.length} items)`;
 
             const delBtn = document.createElement('button');
             delBtn.className = 'danger-btn';
-            delBtn.textContent = 'Delete Set';
+            delBtn.textContent = 'Delete';
             delBtn.style.padding = '6px 12px';
-            delBtn.addEventListener('click', async () => {
-                if (confirm(`Remove Collage Set ${index + 1}?`)) {
+            delBtn.onclick = async () => {
+                if (confirm(`Remove Background ${index + 1}?`)) {
                     collages.splice(index, 1);
                     await localforage.setItem('collages', collages);
                     renderCollages();
                 }
-            });
+            };
 
             header.appendChild(title);
             header.appendChild(delBtn);
             row.appendChild(header);
 
-            const imagesDiv = document.createElement('div');
-            imagesDiv.className = 'collage-images';
-            collageSet.forEach(imgBase64 => {
+            // Build a mini-preview
+            const miniPreview = document.createElement('div');
+            miniPreview.className = 'preview-mini-canvas';
+
+            layoutArray.forEach(el => {
                 const img = document.createElement('img');
-                img.src = imgBase64;
-                imagesDiv.appendChild(img);
+                img.src = el.src;
+                img.style.left = `${el.x}%`;
+                img.style.top = `${el.y}%`;
+                img.style.width = `${el.w}%`;
+                img.style.height = `${el.h}%`;
+                img.style.zIndex = el.z || 1;
+                miniPreview.appendChild(img);
             });
 
-            row.appendChild(imagesDiv);
+            row.appendChild(miniPreview);
             collagesContainer.appendChild(row);
         });
     }
 
     saveBtn.addEventListener('click', async () => {
-        if (stagingArray.length === 0) return;
+        if (canvasElements.length === 0) return;
 
-        showStatus("Saving collage...", "#4CAF50");
+        showStatus("Saving...", "#4CAF50");
         saveBtn.disabled = true;
 
-        // Push a copy of the staging array over to collages
-        collages.push([...stagingArray]);
+        // Deep clone current layout
+        const layoutCopy = canvasElements.map(el => ({ ...el }));
+        collages.push(layoutCopy);
 
         try {
             await localforage.setItem('collages', collages);
-            stagingArray = []; // Clear staging
-            renderState();
-
-            showStatus("Collage saved successfully! Open a new tab to see it.", "#4CAF50");
+            showStatus("Layout saved! Open new tab to view.", "#4CAF50");
+            renderCollages();
             setTimeout(() => { showStatus(""); saveBtn.disabled = false; }, 3000);
+
+            // Optionally clear canvas? We'll leave it in case they want to adjust and save variants.
         } catch (e) {
             console.error(e);
-            showStatus("Error saving collage.", "#ff4444");
+            showStatus("Error saving canvas.", "#ff4444");
             saveBtn.disabled = false;
         }
     });
 
     clearBtn.addEventListener('click', async () => {
-        if (confirm("Are you sure you want to delete ALL saved collages? Your image library will be kept intact.")) {
+        if (confirm("Delete all saved backgrounds?")) {
             collages = [];
             await localforage.setItem('collages', collages);
-            localStorage.setItem('collageIndex', 0); // Reset rotation to 0
+            localStorage.setItem('collageIndex', 0);
             renderCollages();
-            showStatus("All collages deleted.", "#ff4444");
-            setTimeout(() => { showStatus(""); }, 3000);
         }
     });
 
     clearLibBtn.addEventListener('click', async () => {
-        if (confirm("Are you sure you want to delete ALL uploaded images from your library? Existing collages will still contain copies of their images.")) {
+        if (confirm("Delete all uploaded images from library? Your saved backgrounds will NOT be affected.")) {
             imageLibrary = [];
-            stagingArray = [];
             await localforage.setItem('imageLibrary', imageLibrary);
-            renderState();
-            showStatus("Library cleared.", "#ff4444");
-            setTimeout(() => { showStatus(""); }, 3000);
+            renderLibrary();
         }
     });
 
-    function showStatus(text, color = "#4CAF50") {
-        statusText.textContent = text;
-        statusText.style.color = color;
+    function showStatus(t, c) {
+        statusText.textContent = t;
+        statusText.style.color = c;
     }
 });

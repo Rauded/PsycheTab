@@ -17,7 +17,8 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 1000px;
+            /* Wider to accommodate 16:9 canvas comfortably */
             width: 100%;
             background-color: #1a1a1a;
             padding: 40px;
@@ -133,13 +134,27 @@
             padding: 16px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.03);
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .grid::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
         }
 
         .grid-item {
             position: relative;
             width: 100%;
             padding-bottom: 100%;
-            /* square ratio */
             border-radius: 6px;
             overflow: hidden;
             cursor: pointer;
@@ -163,111 +178,102 @@
             border-color: rgba(255, 255, 255, 0.2);
         }
 
-        /* Staging specific styles */
-        .staging-grid .grid-item {
-            border-color: #ffffff;
+        /* Collage Canvas Styles */
+        .canvas-wrapper {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 16px;
+            background: #000;
         }
 
-        /* Remove overlay from staging item */
-        .staging-grid .grid-item .remove-overlay {
+        #collage-canvas {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .canvas-element {
             position: absolute;
-            top: 0;
-            left: 0;
+            cursor: move;
+            border: 1px solid transparent;
+            box-sizing: border-box;
+        }
+
+        .canvas-element:hover {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .canvas-element img {
             width: 100%;
             height: 100%;
-            background: rgba(255, 0, 0, 0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.2s;
-            color: white;
-            font-weight: 600;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            object-fit: cover;
+            pointer-events: none;
         }
 
-        .staging-grid .grid-item:hover .remove-overlay {
+        .resize-handle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            cursor: se-resize;
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .canvas-element:hover .resize-handle {
             opacity: 1;
         }
 
-        .collage-row {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: background 0.2s;
-        }
-
-        .collage-row:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .collage-row-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .collage-row-title {
-            font-weight: 500;
+        .element-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            cursor: pointer;
             font-size: 16px;
-            color: #fff;
+            opacity: 0;
+            transition: opacity 0.2s;
         }
 
-        .collage-images {
-            display: flex;
-            gap: 12px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-        }
-
-        .collage-images::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .collage-images::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 4px;
-        }
-
-        .collage-images::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-        }
-
-        .collage-images img {
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 6px;
-            flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .canvas-element:hover .element-remove {
+            opacity: 1;
         }
 
         .empty-text {
             color: rgba(255, 255, 255, 0.4);
             font-size: 14px;
             font-style: italic;
-            grid-column: 1 / -1;
             text-align: center;
-            align-self: center;
             width: 100%;
             padding: 20px 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
         }
 
         .action-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 10px;
             padding: 20px;
             background: rgba(0, 0, 0, 0.3);
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 24px;
         }
 
         #status {
@@ -290,13 +296,76 @@
             border: none;
             padding: 0;
         }
+
+        /* Saved Collages display row */
+        .collage-row {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .collage-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .collage-row-title {
+            font-weight: 500;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .preview-mini-canvas {
+            aspect-ratio: 16/9;
+            width: 100%;
+            max-width: 400px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .preview-mini-canvas img {
+            position: absolute;
+            object-fit: cover;
+        }
+
+        /* Global hover preview pop-out */
+        #hoverPreview {
+            display: none;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border-radius: 4px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #hoverPreviewImg {
+            max-width: 500px;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+        }
     </style>
 </head>
 
 <body>
+    <!-- Hover Preview Element -->
+    <div id="hoverPreview">
+        <img id="hoverPreviewImg" src="">
+    </div>
+
     <div class="container">
         <h1>InspireTab Settings</h1>
-        <p class="subtitle">Manage your image library and construct new collages for your new tab page.</p>
+        <p class="subtitle">Upload images and build seamless, pixel-perfect backgrounds for your new tab page.</p>
 
         <div class="management-title" style="margin-top: 0">
             <h2>1. Image Library</h2>
@@ -310,29 +379,33 @@
             <input type="file" id="imageUpload" multiple accept="image/png, image/jpeg, image/webp, image/gif">
         </div>
 
-        <h3>Your Uploaded Images (Click to add to collage)</h3>
         <div class="grid library-grid" id="library-container">
-            <div class="empty-text">No images in library. Upload some above!</div>
+            <!-- Render images here -->
         </div>
 
         <h2>2. Construct Collage</h2>
-        <h3>Currently Selected Images</h3>
-        <div class="grid staging-grid" id="staging-container">
-            <div class="empty-text">Click images from your library above to add them here.</div>
+        <h3>Interactive Canvas (Drag elements, use corner to resize)</h3>
+
+        <div class="canvas-wrapper">
+            <div id="collage-canvas">
+                <div class="empty-text" id="canvas-empty">Click images from your library above to add them to the
+                    canvas.</div>
+            </div>
         </div>
 
         <div class="action-bar">
-            <button id="saveCollage" disabled>Save New Collage Set</button>
+            <button id="saveCollage" disabled>Save Canvas Layout</button>
             <span id="status"></span>
         </div>
 
         <div class="management-title">
-            <h2>3. Saved Collages</h2>
-            <button id="clearCollages" class="danger-btn" style="font-size: 12px; padding: 6px 12px;">Delete All
-                Collages</button>
+            <h2>3. Saved Backgrounds</h2>
+            <button id="clearCollages" class="danger-btn" style="font-size: 12px; padding: 6px 12px;">Delete
+                All</button>
         </div>
         <div id="collages-container">
-            <div class="empty-text">You don't have any saved collages yet.</div>
+            <div class="empty-text" style="position: static; padding: 0; transform: none;">You don't have any saved
+                backgrounds yet.</div>
         </div>
     </div>
 
