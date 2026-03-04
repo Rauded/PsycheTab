@@ -317,7 +317,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    renderCollages = function () {
+    function renderCollages() {
         collagesContainer.innerHTML = '';
         if (collages.length === 0) {
             collagesContainer.innerHTML = '<div class="empty-text" style="position:static; transform:none;">You don\'t have any saved backgrounds yet.</div>';
