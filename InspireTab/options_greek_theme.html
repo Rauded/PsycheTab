@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PsycheTab Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --parchment: #f4ece0;
+            --parchment-light: #faf6ef;
+            --parchment-dark: #e8dcc8;
+            --parchment-deep: #d8ccb4;
+            --ink: #2c1e0e;
+            --ink-light: #4a3828;
+            --ink-faded: rgba(44, 30, 14, 0.5);
+            --ink-ghost: rgba(44, 30, 14, 0.25);
+            --ink-whisper: rgba(44, 30, 14, 0.1);
+            --terracotta: #9c5e3c;
+            --terracotta-light: #b87a54;
+            --terracotta-soft: rgba(156, 94, 60, 0.12);
+            --olive: #6b7c4e;
+            --olive-soft: rgba(107, 124, 78, 0.15);
+            --rust: #8b3a3a;
+            --rust-soft: rgba(139, 58, 58, 0.1);
+            --rust-border: rgba(139, 58, 58, 0.25);
+            --gold: #8a7440;
+            --gold-soft: rgba(138, 116, 64, 0.1);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --shadow-card: 0 2px 12px rgba(44, 30, 14, 0.08), 0 1px 4px rgba(44, 30, 14, 0.06);
+            --shadow-elevated: 0 8px 32px rgba(44, 30, 14, 0.1), 0 2px 8px rgba(44, 30, 14, 0.08);
+            --transition: 0.2s ease;
+        }
+
+        body {
+            font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            background-color: var(--parchment);
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: auto;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* Parchment texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 56px 40px 80px;
+        }
+
+        /* ---- Header ---- */
+        .page-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--ink-whisper);
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .page-header-brand {
+            flex-shrink: 0;
+        }
+
+        .page-header h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 300;
+            font-size: 42px;
+            letter-spacing: 5px;
+            margin: 0;
+            color: var(--ink);
+            text-transform: uppercase;
+            font-style: normal;
+            line-height: 1.1;
+        }
+
+        .page-header h1 .psi {
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--terracotta);
+        }
+
+        .page-header .tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 13px;
+            color: var(--ink-ghost);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 4px 0 0;
+        }
+
+        .page-header-divider {
+            width: 1px;
+            align-self: stretch;
+            background: var(--ink-whisper);
+            flex-shrink: 0;
+        }
+
+        .page-header .subtitle {
+            color: var(--ink-faded);
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: 400;
+            font-style: italic;
+            max-width: 380px;
+        }
+
+        /* Greek key border */
+        .greek-border {
+            height: 12px;
+            width: 100%;
+            margin: 0 auto 48px;
+            opacity: 0.15;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='12' viewBox='0 0 40 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v2H4v4h32v2H4v4h36v-2H8V6h32V4H8V2h32V0' fill='%232c1e0e'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 40px 12px;
+        }
+
+        /* ---- Section ---- */
+        .section {
+            margin-bottom: 44px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-numeral {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+            font-size: 15px;
+            color: var(--terracotta);
+            letter-spacing: 1px;
+            min-width: 24px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+            font-size: 26px;
+            letter-spacing: 2px;
+            color: var(--ink);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 44px 0;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--ink-whisper);
+        }
+
+        .section-divider .ornament {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--ink-ghost);
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* ---- Upload Area ---- */
+        .upload-area {
+            border: 1.5px dashed var(--parchment-deep);
+            border-radius: var(--radius-md);
+            padding: 40px 24px;
+            text-align: center;
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+            margin-bottom: 24px;
+            background: var(--parchment-light);
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--terracotta-light);
+            background: var(--terracotta-soft);
+        }
+
+        .upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--terracotta);
+            opacity: 0.6;
+        }
+
+        .upload-title {
+            display: block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: var(--ink);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .upload-hint {
+            color: var(--ink-ghost);
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        /* ---- Buttons ---- */
+        button {
+            font-family: 'EB Garamond', Georgia, serif;
+            background-color: var(--ink);
+            color: var(--parchment);
+            border: none;
+            padding: 10px 22px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background-color: var(--ink-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(44, 30, 14, 0.12);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: none;
+        }
+
+        button:disabled {
+            background-color: var(--parchment-dark);
+            color: var(--ink-ghost);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--ink);
+            border: 1px solid var(--parchment-deep);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--parchment-dark);
+            border-color: var(--ink-ghost);
+            box-shadow: none;
+        }
+
+        .danger-btn {
+            background-color: var(--rust-soft);
+            color: var(--rust);
+            border: 1px solid var(--rust-border);
+        }
+
+        .danger-btn:hover {
+            background-color: rgba(139, 58, 58, 0.16);
+            box-shadow: none;
+        }
+
+        .btn-sm {
+            font-size: 14px;
+            padding: 7px 16px;
+        }
+
+        /* ---- Select ---- */
+        .select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .select-wrap label {
+            font-size: 15px;
+            color: var(--ink-faded);
+            font-weight: 400;
+            white-space: nowrap;
+            font-style: italic;
+        }
+
+        .select-wrap select {
+            font-family: 'EB Garamond', Georgia, serif;
+            background: var(--parchment-light);
+            color: var(--ink);
+            border: 1px solid var(--parchment-deep);
+            border-radius: var(--radius-sm);
+            padding: 6px 28px 6px 12px;
+            font-size: 15px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            transition: border-color var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%239c5e3c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .select-wrap select:hover,
+        .select-wrap select:focus {
+            border-color: var(--terracotta);
+        }
+
+        /* ---- Image Grid ---- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            gap: 10px;
+            margin-bottom: 0;
+            min-height: 100px;
+            background: var(--parchment-light);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--ink-whisper);
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .grid::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .grid::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .grid::-webkit-scrollbar-thumb {
+            background: var(--parchment-deep);
+            border-radius: 10px;
+        }
+
+        .grid::-webkit-scrollbar-thumb:hover {
+            background: var(--ink-ghost);
+        }
+
+        .grid-item {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: all var(--transition);
+            background: var(--parchment-dark);
+        }
+
+        .grid-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover {
+            border-color: var(--terracotta-light);
+            z-index: 10;
+            box-shadow: var(--shadow-card);
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .delete-img-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 22px;
+            height: 22px;
+            background: rgba(244, 236, 224, 0.92);
+            color: var(--rust);
+            border-radius: 4px;
+            text-align: center;
+            line-height: 22px;
+            cursor: pointer;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            z-index: 20;
+            border: 1px solid var(--rust-border);
+            padding: 0;
+        }
+
+        .grid-item:hover .delete-img-btn {
+            opacity: 1;
+        }
+
+        /* ---- Canvas ---- */
+        .canvas-wrapper {
+            width: 100%;
+            border: 1px solid var(--ink-whisper);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-elevated);
+            margin-bottom: 20px;
+            background: var(--parchment-light);
+            overflow: hidden;
+        }
+
+        #collage-canvas {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: var(--parchment-dark);
+        }
+
+        .canvas-element {
+            position: absolute;
+            cursor: move;
+            border: 1px solid transparent;
+            box-sizing: border-box;
+            transition: border-color var(--transition);
+        }
+
+        .canvas-element:hover {
+            border: 1px solid var(--terracotta-light);
+        }
+
+        .canvas-element img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .resize-handle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--terracotta);
+            cursor: se-resize;
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .canvas-element:hover .resize-handle {
+            opacity: 0.7;
+        }
+
+        .rotate-handle {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--parchment-light);
+            color: var(--terracotta);
+            border: 1px solid var(--parchment-deep);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            cursor: grab;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            user-select: none;
+            box-shadow: 0 2px 6px rgba(44, 30, 14, 0.15);
+        }
+
+        .rotate-handle:active {
+            cursor: grabbing;
+        }
+
+        .canvas-element:hover .rotate-handle {
+            opacity: 1;
+        }
+
+        /* ---- Context Menu ---- */
+        .context-menu {
+            position: fixed;
+            z-index: 10000;
+            background: var(--parchment-light);
+            border: 1px solid var(--parchment-deep);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-elevated);
+            padding: 4px 0;
+            min-width: 160px;
+            font-family: 'EB Garamond', Georgia, serif;
+        }
+
+        .context-menu-item {
+            padding: 8px 16px;
+            font-size: 15px;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .context-menu-item:hover {
+            background: var(--terracotta-soft);
+            color: var(--terracotta);
+        }
+
+        .element-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 22px;
+            height: 22px;
+            background: rgba(244, 236, 224, 0.92);
+            color: var(--rust);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            border: 1px solid var(--rust-border);
+        }
+
+        .canvas-element:hover .element-remove {
+            opacity: 1;
+        }
+
+        .empty-text {
+            color: var(--ink-ghost);
+            font-size: 16px;
+            font-style: italic;
+            text-align: center;
+            width: 100%;
+            padding: 20px 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+        }
+
+        /* ---- Action Bar ---- */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 22px;
+            background: var(--parchment-light);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--ink-whisper);
+            margin-bottom: 24px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .action-bar-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        #status {
+            font-size: 15px;
+            font-weight: 500;
+            font-style: italic;
+            transition: color var(--transition);
+        }
+
+        /* ---- Collage Rows ---- */
+        .collage-row {
+            background: var(--parchment-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 14px;
+            border: 1px solid var(--ink-whisper);
+            transition: all var(--transition);
+        }
+
+        .collage-row:hover {
+            border-color: var(--parchment-deep);
+            box-shadow: var(--shadow-card);
+        }
+
+        .collage-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+        }
+
+        .collage-row-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            font-size: 18px;
+            color: var(--ink);
+            letter-spacing: 0.5px;
+        }
+
+        .collage-row-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .preview-mini-canvas {
+            aspect-ratio: 16/9;
+            width: 100%;
+            max-width: 100%;
+            background: var(--parchment-dark);
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            pointer-events: none;
+        }
+
+        .preview-mini-canvas img {
+            position: absolute;
+            object-fit: cover;
+        }
+
+        /* ---- Hover Preview ---- */
+        #hoverPreview {
+            display: none;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border: 1px solid var(--parchment-deep);
+            box-shadow: var(--shadow-elevated);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--parchment-light);
+        }
+
+        #hoverPreviewImg {
+            max-width: 420px;
+            max-height: 420px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ---- Footer ---- */
+        .page-footer {
+            text-align: center;
+            margin-top: 56px;
+            padding-top: 32px;
+            border-top: 1px solid var(--ink-whisper);
+        }
+
+        .page-footer p {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 300;
+            font-style: italic;
+            font-size: 15px;
+            color: var(--ink-ghost);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        /* ---- Animations ---- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section {
+            animation: fadeIn 0.6s ease both;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.05s; }
+        .section:nth-child(2) { animation-delay: 0.15s; }
+        .section:nth-child(3) { animation-delay: 0.25s; }
+
+        .page-header {
+            animation: fadeIn 0.6s ease both;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 640px) {
+            .page-wrapper {
+                padding: 28px 20px 60px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+                letter-spacing: 4px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hover Preview Element -->
+    <div id="hoverPreview">
+        <img id="hoverPreviewImg" src="">
+    </div>
+
+    <div class="page-wrapper">
+        <header class="page-header">
+            <div class="page-header-brand">
+                <h1><span class="psi">Psyche</span>Tab</h1>
+            </div>
+            <div class="page-header-divider"></div>
+            <p class="subtitle">Compose your images into collages, and let every new tab reflect a piece of your inner world.</p>
+        </header>
+
+        <div class="greek-border"></div>
+
+        <!-- Section 1: Image Library -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-label">
+                    <span class="section-numeral">I.</span>
+                    <h2 class="section-title">Image Library</h2>
+                </div>
+                <div class="section-actions">
+                    <div class="select-wrap">
+                        <label for="rotationFreq">Rotate:</label>
+                        <select id="rotationFreq">
+                            <option value="tab">Every New Tab</option>
+                            <option value="15min">Every 15 Minutes</option>
+                            <option value="1hour">Every Hour</option>
+                            <option value="1day">Every Day</option>
+                        </select>
+                    </div>
+                    <button id="clearLibrary" class="danger-btn btn-sm">Clear Library</button>
+                </div>
+            </div>
+
+            <div class="upload-area" id="drop-zone">
+                <span class="upload-icon">&#x271A;</span>
+                <span class="upload-title">Add Images</span>
+                <span class="upload-hint">Drop files here or click to browse</span>
+                <input type="file" id="imageUpload" multiple accept="image/png, image/jpeg, image/webp, image/gif">
+            </div>
+
+            <div class="grid library-grid" id="library-container">
+                <!-- Render images here -->
+            </div>
+        </div>
+
+        <div class="section-divider"><span class="ornament">&#x2766;</span></div>
+
+        <!-- Section 2: Construct Collage -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-label">
+                    <span class="section-numeral">II.</span>
+                    <h2 class="section-title">Construct Collage</h2>
+                </div>
+            </div>
+
+            <p style="color: var(--ink-faded); font-size: 16px; margin: -8px 0 16px 42px; font-style: italic;">
+                Click images above to add them, then drag to position and resize from the corner.
+            </p>
+
+            <div class="canvas-wrapper">
+                <div id="collage-canvas">
+                    <div class="empty-text" id="canvas-empty">Click images from your library to begin composing.</div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <div class="action-bar-buttons">
+                    <button id="clearCanvas" class="danger-btn">Clear Canvas</button>
+                    <button id="autoArrange" class="btn-secondary">Auto-Arrange</button>
+                    <button id="saveCollage" disabled>Save Layout</button>
+                </div>
+                <span id="status"></span>
+            </div>
+        </div>
+
+        <div class="section-divider"><span class="ornament">&#x2766;</span></div>
+
+        <!-- Section 3: Saved Backgrounds -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-label">
+                    <span class="section-numeral">III.</span>
+                    <h2 class="section-title">Saved Backgrounds</h2>
+                </div>
+                <div class="section-actions">
+                    <button id="clearCollages" class="danger-btn btn-sm">Delete All</button>
+                </div>
+            </div>
+
+            <div id="collages-container">
+                <div class="empty-text" style="position: static; padding: 0; transform: none;">No saved backgrounds yet — compose one above.</div>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <p>Made with ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Include localforage for IndexedDB storage -->
+    <script src="localforage.js"></script>
+    <script src="options.js"></script>
+</body>
+
+</html>
