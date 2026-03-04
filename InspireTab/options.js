@@ -9,7 +9,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const statusText = document.getElementById('status');
     const clearBtn = document.getElementById('clearCollages');
     const clearLibBtn = document.getElementById('clearLibrary');
+    const clearCanvasBtn = document.getElementById('clearCanvas');
     const canvasEmptyText = document.getElementById('canvas-empty');
+    const rotationFreq = document.getElementById('rotationFreq');
 
     // Hover preview setup
     const hoverPreview = document.getElementById('hoverPreview');
@@ -37,6 +39,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     let canvasElements = []; // Array of { id, src, x, y, w, h, z }
     let highestZ = 10;
 
+    // Setting logic
+    rotationFreq.value = localStorage.getItem('rotationFreq') || 'tab';
+    rotationFreq.addEventListener('change', (e) => {
+        localStorage.setItem('rotationFreq', e.target.value);
+        showStatus("Rotation frequency updated.", "#4CAF50");
+        setTimeout(() => showStatus(""), 2000);
+    });
+
     // Load data
     try {
         imageLibrary = await localforage.getItem('imageLibrary') || [];
@@ -48,6 +58,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (storedCollages.length > 0 && Array.isArray(storedCollages)) {
                 if (typeof storedCollages[0] === 'string' || (Array.isArray(storedCollages[0]) && typeof storedCollages[0][0] === 'string')) {
                     needsMigration = true;
+                } else if (Array.isArray(storedCollages[0])) {
+                    // Update layout array to object structure
+                    const migrated = storedCollages.map((layoutArr, i) => ({
+                        id: Date.now() + i.toString(),
+                        name: `Background ${i + 1}`,
+                        layout: layoutArr
+                    }));
+                    collages = migrated;
+                    await localforage.setItem('collages', collages);
+                } else {
+                    collages = storedCollages; // Already fully upgraded
                 }
             }
         } catch (e) { }
@@ -56,8 +77,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.warn("Old layout format detected. Wiping collages to switch to seamless layout format.");
             await localforage.setItem('collages', []);
             collages = [];
-        } else {
-            collages = storedCollages;
         }
 
         renderState();
@@ -113,14 +132,33 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        [...imageLibrary].reverse().forEach((imgBase64, reverseIndex) => {
+        [...imageLibrary].reverse().forEach((imgBase64, index) => {
             const div = document.createElement('div');
             div.className = 'grid-item';
 
             const img = document.createElement('img');
             img.src = imgBase64;
 
+            // Individual Delete Button
+            const delLibBtn = document.createElement('div');
+            delLibBtn.className = 'delete-img-btn';
+            delLibBtn.innerHTML = '🗑️';
+            delLibBtn.title = 'Delete from Library';
+            delLibBtn.onclick = async (e) => {
+                e.stopPropagation();
+                if (confirm("Delete this image from library?")) {
+                    imageLibrary.splice(imageLibrary.length - 1 - index, 1); // Adjust index for reversed array
+                    await localforage.setItem('imageLibrary', imageLibrary);
+
+                    // If it is also in canvas, remove it there too functionally
+                    canvasElements = canvasElements.filter(el => el.src !== imgBase64);
+
+                    renderState();
+                }
+            };
+
             div.appendChild(img);
+            div.appendChild(delLibBtn);
 
             // Hover logic
             div.addEventListener('mouseenter', () => {
@@ -286,7 +324,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        collages.forEach((layoutArray, index) => {
+        collages.forEach((collageObj, index) => {
             const row = document.createElement('div');
             row.className = 'collage-row';
 
@@ -295,29 +333,50 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const title = document.createElement('div');
             title.className = 'collage-row-title';
-            title.textContent = `Background ${index + 1} (${layoutArray.length} items)`;
+            const numItems = collageObj.layout ? collageObj.layout.length : collageObj.length; // Migration fallback
+            title.textContent = `${collageObj.name || ('Background ' + (index + 1))} (${numItems} items)`;
+
+            const actionsDiv = document.createElement('div');
+
+            const renameBtn = document.createElement('button');
+            renameBtn.style.color = 'white';
+            renameBtn.style.backgroundColor = 'transparent';
+            renameBtn.style.border = '1px solid rgba(255,255,255,0.2)';
+            renameBtn.textContent = 'Rename';
+            renameBtn.style.padding = '6px 12px'; renameBtn.style.marginRight = '8px';
+            renameBtn.onclick = async () => {
+                const newName = prompt("Enter a new name for this background:", collageObj.name);
+                if (newName && newName.trim() !== '') {
+                    collageObj.name = newName.trim();
+                    await localforage.setItem('collages', collages);
+                    renderCollages();
+                }
+            };
 
             const delBtn = document.createElement('button');
             delBtn.className = 'danger-btn';
             delBtn.textContent = 'Delete';
             delBtn.style.padding = '6px 12px';
             delBtn.onclick = async () => {
-                if (confirm(`Remove Background ${index + 1}?`)) {
+                if (confirm(`Remove ${collageObj.name || ('Background ' + (index + 1))}?`)) {
                     collages.splice(index, 1);
                     await localforage.setItem('collages', collages);
                     renderCollages();
                 }
             };
 
+            actionsDiv.appendChild(renameBtn);
+            actionsDiv.appendChild(delBtn);
             header.appendChild(title);
-            header.appendChild(delBtn);
+            header.appendChild(actionsDiv);
             row.appendChild(header);
 
             // Build a mini-preview
             const miniPreview = document.createElement('div');
             miniPreview.className = 'preview-mini-canvas';
 
-            layoutArray.forEach(el => {
+            const layoutData = collageObj.layout || collageObj;
+            layoutData.forEach(el => {
                 const img = document.createElement('img');
                 img.src = el.src;
                 img.style.left = `${el.x}%`;
@@ -429,7 +488,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Deep clone current layout
         const layoutCopy = canvasElements.map(el => ({ ...el }));
-        collages.push(layoutCopy);
+        collages.push({
+            id: Date.now() + Math.random().toString(),
+            name: `Background ${collages.length + 1}`,
+            layout: layoutCopy
+        });
 
         try {
             await localforage.setItem('collages', collages);
@@ -442,6 +505,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error(e);
             showStatus("Error saving canvas.", "#ff4444");
             saveBtn.disabled = false;
+        }
+    });
+
+    clearCanvasBtn.addEventListener('click', () => {
+        if (canvasElements.length > 0 && confirm("Clear the canvas? Unsaved changes will be lost.")) {
+            canvasElements = [];
+            renderCanvas();
+            showStatus("Canvas cleared.", "#ffffff");
+            setTimeout(() => showStatus(""), 2000);
         }
     });
 

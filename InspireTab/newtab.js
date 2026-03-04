@@ -8,10 +8,32 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         let currentIndex = parseInt(localStorage.getItem('collageIndex')) || 0;
-        const selectedCollage = collages[currentIndex % collages.length];
-        localStorage.setItem('collageIndex', currentIndex + 1);
+        let lastRotationTime = parseInt(localStorage.getItem('lastRotationTime')) || 0;
+        const rotationFreq = localStorage.getItem('rotationFreq') || 'tab';
+        const now = Date.now();
 
-        renderCollage(selectedCollage);
+        // Determine if we should rotate to the next collage
+        let shouldRotate = false;
+        if (rotationFreq === 'tab') {
+            shouldRotate = true;
+        } else if (rotationFreq === '15min' && now - lastRotationTime > 15 * 60 * 1000) {
+            shouldRotate = true;
+        } else if (rotationFreq === '1hour' && now - lastRotationTime > 60 * 60 * 1000) {
+            shouldRotate = true;
+        } else if (rotationFreq === '1day' && now - lastRotationTime > 24 * 60 * 60 * 1000) {
+            shouldRotate = true;
+        }
+
+        if (shouldRotate || collages.length === 1) {
+            currentIndex = (collages.length === 1) ? 0 : currentIndex + 1;
+            localStorage.setItem('collageIndex', currentIndex);
+            localStorage.setItem('lastRotationTime', now);
+        }
+
+        const selectedCollageObj = collages[currentIndex % collages.length];
+        const layoutElements = selectedCollageObj.layout || selectedCollageObj; // Backward compatibility fallback
+
+        renderCollage(layoutElements);
     } catch (err) {
         console.error("Error loading collages from storage:", err);
     }
