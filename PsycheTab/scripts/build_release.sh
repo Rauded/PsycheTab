@@ -4,10 +4,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
 STAGE_DIR="$DIST_DIR/PsycheTab"
-VERSION="$(/usr/bin/python3 - <<'PY'
+VERSION="$(/usr/bin/python3 - "$ROOT_DIR/manifest.json" <<'PY'
 import json
+import sys
 from pathlib import Path
-m=json.loads(Path('/Users/macbook/college_extension_chrome/InspireTab/manifest.json').read_text())
+m=json.loads(Path(sys.argv[1]).read_text())
 print(m['version'])
 PY
 )"
