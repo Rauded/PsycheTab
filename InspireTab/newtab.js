@@ -87,6 +87,10 @@ function renderCollage(layoutElements) {
             img.style.zIndex = el.z;
         }
 
+        if (el.r) {
+            img.style.transform = `rotate(${el.r}deg)`;
+        }
+
         container.appendChild(img);
     });
 }

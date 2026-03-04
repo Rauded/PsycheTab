@@ -515,6 +515,61 @@
             opacity: 0.7;
         }
 
+        .rotate-handle {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--parchment-light);
+            color: var(--terracotta);
+            border: 1px solid var(--parchment-deep);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            cursor: grab;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity var(--transition);
+            user-select: none;
+            box-shadow: 0 2px 6px rgba(44, 30, 14, 0.15);
+        }
+
+        .rotate-handle:active {
+            cursor: grabbing;
+        }
+
+        .canvas-element:hover .rotate-handle {
+            opacity: 1;
+        }
+
+        /* ---- Context Menu ---- */
+        .context-menu {
+            position: fixed;
+            z-index: 10000;
+            background: var(--parchment-light);
+            border: 1px solid var(--parchment-deep);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-elevated);
+            padding: 4px 0;
+            min-width: 160px;
+            font-family: 'EB Garamond', Georgia, serif;
+        }
+
+        .context-menu-item {
+            padding: 8px 16px;
+            font-size: 15px;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .context-menu-item:hover {
+            background: var(--terracotta-soft);
+            color: var(--terracotta);
+        }
+
         .element-remove {
             position: absolute;
             top: 5px;

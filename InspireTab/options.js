@@ -36,8 +36,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let imageLibrary = []; // Array of base64
     let collages = []; // Array of arrays of element metadata
-    let canvasElements = []; // Array of { id, src, x, y, w, h, z }
+    let canvasElements = []; // Array of { id, src, x, y, w, h, z, r }
     let highestZ = 10;
+
+    // Close context menu on any click
+    document.addEventListener('click', () => {
+        const existing = document.getElementById('canvas-context-menu');
+        if (existing) existing.remove();
+    });
 
     // Setting logic
     rotationFreq.value = localStorage.getItem('rotationFreq') || 'tab';
@@ -192,7 +198,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 y: 50 - h / 2,
                 w: w,
                 h: h,
-                z: ++highestZ
+                z: ++highestZ,
+                r: 0
             });
             renderCanvas();
         };
@@ -216,6 +223,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         saveBtn.disabled = false;
 
         canvasElements.forEach(el => {
+            if (el.r === undefined) el.r = 0; // migration for old elements
+
             const wrapper = document.createElement('div');
             wrapper.className = 'canvas-element';
             wrapper.style.left = `${el.x}%`;
@@ -223,6 +232,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             wrapper.style.width = `${el.w}%`;
             wrapper.style.height = `${el.h}%`;
             wrapper.style.zIndex = el.z;
+            if (el.r) wrapper.style.transform = `rotate(${el.r}deg)`;
 
             const img = document.createElement('img');
             img.src = el.src;
@@ -239,17 +249,62 @@ document.addEventListener("DOMContentLoaded", async () => {
             const resizeHandle = document.createElement('div');
             resizeHandle.className = 'resize-handle';
 
+            const rotateHandle = document.createElement('div');
+            rotateHandle.className = 'rotate-handle';
+            rotateHandle.innerHTML = '↻';
+
             wrapper.appendChild(img);
             wrapper.appendChild(removeBtn);
             wrapper.appendChild(resizeHandle);
+            wrapper.appendChild(rotateHandle);
             canvas.appendChild(wrapper);
+
+            // Right-click context menu for layer ordering
+            wrapper.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                // Remove any existing menu
+                const old = document.getElementById('canvas-context-menu');
+                if (old) old.remove();
+
+                const menu = document.createElement('div');
+                menu.id = 'canvas-context-menu';
+                menu.className = 'context-menu';
+                menu.style.left = `${e.clientX}px`;
+                menu.style.top = `${e.clientY}px`;
+
+                const moveUp = document.createElement('div');
+                moveUp.className = 'context-menu-item';
+                moveUp.textContent = 'Move Forward';
+                moveUp.onclick = () => {
+                    el.z = ++highestZ;
+                    menu.remove();
+                    renderCanvas();
+                };
+
+                const moveDown = document.createElement('div');
+                moveDown.className = 'context-menu-item';
+                moveDown.textContent = 'Move Backward';
+                moveDown.onclick = () => {
+                    // Find the lowest z and go one below it
+                    const minZ = Math.min(...canvasElements.map(c => c.z));
+                    el.z = minZ - 1;
+                    menu.remove();
+                    renderCanvas();
+                };
+
+                menu.appendChild(moveUp);
+                menu.appendChild(moveDown);
+                document.body.appendChild(menu);
+            });
 
             // Interaction logic
             let isDragging = false;
             let isResizing = false;
 
             wrapper.addEventListener('mousedown', (e) => {
-                if (e.target === resizeHandle || e.target === removeBtn) return;
+                if (e.target === resizeHandle || e.target === removeBtn || e.target === rotateHandle) return;
                 e.preventDefault();
                 isDragging = true;
 
@@ -308,6 +363,32 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 const onMouseUp = () => {
                     isResizing = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                };
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+            });
+
+            // Rotate handle drag
+            rotateHandle.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const rect = wrapper.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const startAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+                const startRotation = el.r || 0;
+
+                const onMouseMove = (moveEvent) => {
+                    const currentAngle = Math.atan2(moveEvent.clientY - centerY, moveEvent.clientX - centerX);
+                    let delta = (currentAngle - startAngle) * (180 / Math.PI);
+                    el.r = startRotation + delta;
+                    wrapper.style.transform = `rotate(${el.r}deg)`;
+                };
+
+                const onMouseUp = () => {
                     document.removeEventListener('mousemove', onMouseMove);
                     document.removeEventListener('mouseup', onMouseUp);
                 };
@@ -381,6 +462,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 img.style.width = `${el.w}%`;
                 img.style.height = `${el.h}%`;
                 img.style.zIndex = el.z || 1;
+                if (el.r) img.style.transform = `rotate(${el.r}deg)`;
                 miniPreview.appendChild(img);
             });
 
