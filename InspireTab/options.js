@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const canvas = document.getElementById('collage-canvas');
     const collagesContainer = document.getElementById('collages-container');
     const saveBtn = document.getElementById('saveCollage');
+    const autoBtn = document.getElementById('autoArrange');
     const statusText = document.getElementById('status');
     const clearBtn = document.getElementById('clearCollages');
     const clearLibBtn = document.getElementById('clearLibrary');
@@ -42,7 +43,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         const storedCollages = await localforage.getItem('collages') || [];
 
         // Handle migration from flat list to layouts
-        if (storedCollages.length > 0 && Array.isArray(storedCollages[0]) && typeof storedCollages[0][0] === 'string') {
+        let needsMigration = false;
+        try {
+            if (storedCollages.length > 0 && Array.isArray(storedCollages)) {
+                if (typeof storedCollages[0] === 'string' || (Array.isArray(storedCollages[0]) && typeof storedCollages[0][0] === 'string')) {
+                    needsMigration = true;
+                }
+            }
+        } catch (e) { }
+
+        if (needsMigration) {
             console.warn("Old layout format detected. Wiping collages to switch to seamless layout format.");
             await localforage.setItem('collages', []);
             collages = [];
@@ -322,6 +332,94 @@ document.addEventListener("DOMContentLoaded", async () => {
             collagesContainer.appendChild(row);
         });
     }
+
+    autoBtn.addEventListener('click', async () => {
+        if (canvasElements.length === 0) return;
+
+        showStatus("Calculating seamless layout...", "#ffffff");
+
+        // 1. Get natural dimensions for all current canvas elements
+        const imagesData = await Promise.all(canvasElements.map(el => {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => resolve({ id: el.id, w: img.naturalWidth, h: img.naturalHeight, aspect: img.naturalWidth / img.naturalHeight });
+                img.src = el.src;
+            });
+        }));
+
+        // 2. Justified Layout constraints
+        const containerAspect = canvas.clientWidth / canvas.clientHeight; // Usually 16:9 = ~1.777
+        const targetRowHeightPct = 33.33; // Aim for roughly 3 rows initially (33.33% of canvas height)
+
+        let rows = [];
+        let currentRow = [];
+        let currentWidthPct = 0;
+
+        // 3. Build rows
+        imagesData.forEach(imgData => {
+            // How wide is this image as a percentage of the canvas, if its height is targetRowHeightPct?
+            // width% = height% * image_aspect / container_aspect
+            const scaledWidthPct = targetRowHeightPct * imgData.aspect / containerAspect;
+
+            currentRow.push({ ...imgData, initialW: scaledWidthPct });
+            currentWidthPct += scaledWidthPct;
+
+            // If row is full (or overfilled), flush it
+            if (currentWidthPct >= 100) {
+                rows.push({ items: currentRow, totalWidth: currentWidthPct });
+                currentRow = [];
+                currentWidthPct = 0;
+            }
+        });
+
+        // Push remaining items as a row
+        if (currentRow.length > 0) {
+            rows.push({ items: currentRow, totalWidth: currentWidthPct });
+        }
+
+        // 4. Scale rows to exactly 100% width and assign final coordinates
+        let currentTopPct = 0;
+
+        rows.forEach((row, rowIndex) => {
+            // Scale factor to make the row exactly 100% wide
+            // For the last row, if it's not full, we could upscale it (which might look huge) 
+            // or just leave it aligned left. We will justify it to maintain the seamless block look.
+            let scale = 100 / row.totalWidth;
+
+            // If it's the very last row and it's less than 50% full, don't brutally stretch it
+            if (rowIndex === rows.length - 1 && row.totalWidth < 50) {
+                scale = 1.0;
+            }
+
+            const rowHeightPct = targetRowHeightPct * scale;
+            let currentLeftPct = 0;
+
+            row.items.forEach(item => {
+                const finalWidthPct = item.initialW * scale;
+
+                // Update the canvasElements array directly
+                const el = canvasElements.find(e => e.id === item.id);
+                if (el) {
+                    el.x = currentLeftPct;
+                    el.y = currentTopPct;
+                    el.w = finalWidthPct;
+                    el.h = rowHeightPct;
+                }
+
+                currentLeftPct += finalWidthPct;
+            });
+
+            currentTopPct += rowHeightPct;
+        });
+
+        // Add a nice CSS transition effect briefly for the snap
+        canvas.style.transition = 'all 0.3s ease';
+        renderCanvas();
+        setTimeout(() => canvas.style.transition = '', 300);
+
+        showStatus("Layout optimized!", "#4CAF50");
+        setTimeout(() => showStatus(""), 2000);
+    });
 
     saveBtn.addEventListener('click', async () => {
         if (canvasElements.length === 0) return;
